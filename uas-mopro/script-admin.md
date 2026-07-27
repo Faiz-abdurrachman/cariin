@@ -6,88 +6,71 @@
 
 ## Scene 1 — Login
 
-| 🖥️ Visual di Layar | 👆 Aksi |
-|--------------------|---------|
-| SplashScreen logo Cari.In | Buka aplikasi |
-| RoleSelection — 2 kartu (Mahasiswa / Admin) | Tap **"Admin"** |
-| LoginScreen — aksen indigo, badge "Portal Admin" | Isi email: `admin@cariin.app` |
-| Field password | Isi password: `admin123` |
-| Tombol "Masuk" | Tap **"Masuk"** |
-| **DashboardScreen** — stat cards: Pending / Aktif / Selesai / Total | [PAUSE] — tunjukin Dashboard + tab filter |
+| Waktu | 🖥️ Visual | 👆 Aksi | 🎙️ Narasi |
+|-------|-----------|---------|-----------|
+| 0:00 | SplashScreen logo Cari.In | Buka aplikasi | *"Sekarang kita lihat dari sisi Admin."* |
+| 0:05 | RoleSelection — 2 kartu | Tap **"Admin"** | |
+| 0:10 | LoginScreen — aksen indigo, badge Portal Admin | Isi email: `admin@cariin.app` | |
+| 0:15 | Field password | Isi password: `admin123` | |
+| 0:20 | Tombol "Masuk" | Tap **"Masuk"** | |
+| 0:25 | **DashboardScreen** — stat cards | [PAUSE] tunjukin Dashboard | *"Admin masuk ke Dashboard dengan statistik — Pending, Aktif, Selesai, dan Total laporan."* |
 
 ---
 
 ## Scene 2 — Approve Laporan
 
-| 🖥️ Visual di Layar | 👆 Aksi |
-|--------------------|---------|
-| Dashboard — tab "Pending" | Tap **tab Pending** |
-| List laporan pending (ada laporan baru dari mahasiswa) | Tap laporan |
-| **AdminReviewScreen** — detail laporan + foto | [Scroll — liat detail] |
-| Tombol "Setujui" (Approve) | Tap **"Setujui"** |
-| Laporan berubah status jadi **Approved** | [PAUSE] — HP Mahasiswa pull-to-refresh & lihat |
+| Waktu | 🖥️ Visual | 👆 Aksi | 🎙️ Narasi |
+|-------|-----------|---------|-----------|
+| 1:10 | Dashboard — tab **Pending** | Tap tab Pending | *"Laporan mahasiswa muncul di tab Pending."* |
+| 1:15 | List laporan pending → tap | Buka detail + foto | *"Admin lihat detail lengkap termasuk foto yang diunggah."* |
+| 1:25 | Tombol "Setujui" | Tap **"Setujui"** | *"Admin menyetujui laporan. Langsung tampil di feed publik."* |
+| 1:30 | Status → **Approved** | [PAUSE] | |
 
 ---
 
 ## Scene 3 — Balas Chat
 
-| 🖥️ Visual di Layar | 👆 Aksi |
-|--------------------|---------|
-| Tab bar — icon Pesan/Chat (ke-4 dari kiri) | Tap **Tab Chat** |
-| **InboxScreen** — percakapan baru muncul | Tap percakapan |
-| **ChatRoomScreen** — liat pesan dari mahasiswa | [Baca pesan] |
-| Input text | Ketik: *"Waalaikumsalam. Untuk saat ini belum ada yang menyerahkan. Akan kami update."* |
-| Tombol kirim | Tap **kirim (➤)** |
-| Pesan terkirim | [PAUSE] — HP Mahasiswa bakal nerima realtime |
+| Waktu | 🖥️ Visual | 👆 Aksi | 🎙️ Narasi |
+|-------|-----------|---------|-----------|
+| 2:40 | Tab **Chat/Pesan** (ke-4) | Tap Tab Chat | *"Admin mendapat pesan dari mahasiswa."* |
+| 2:45 | **InboxScreen** — percakapan baru | Tap percakapan | |
+| 2:50 | **ChatRoomScreen** — baca pesan mahasiswa | [Baca] | *"Admin baca dan balas pesan."* |
+| 2:55 | Input text | Ketik: *"Waalaikumsalam. Belum ada yang menyerahkan. Akan kami update."* | |
+| 3:00 | Tap kirim (➤) | Pesan terkirim | *"Pesan Admin masuk realtime ke mahasiswa — tanpa refresh."* |
 
 ---
 
 ## Scene 4 — Walk-in Report
 
-| 🖥️ Visual di Layar | 👆 Aksi |
-|--------------------|---------|
-| Tab bar — tombol Buat (+) di tengah | Tap **Buat (+)** |
-| **AdminCreateReportScreen** — form | Pilih **HILANG** (oranye) |
-| Field Nama Pelapor | Isi: "Rizky Hidayat" |
-| Field NIM | Isi: "241111030" |
-| Field Fakultas | Isi: "FTI" |
-| Field Judul | Isi: "Kacamata Hitam Oakley" |
-| Field Kategori | Pilih: Aksesoris |
-| Field Lokasi | Isi: "Lapangan Basket" |
-| Field Deskripsi | Isi: "Kacamata hitam merk Oakley" |
-| Switch jenis laporan | **Geser ke "MENEMUKAN"** |
-| 💡 **Field "Titik Penitipan" muncul otomatis!** | **TUNJUKIN — gak pindah halaman!** |
-| Field Titipan | Isi: "Satpam Lobby" |
-| Switch balik | **Geser ke "HILANG"** — Titipan hilang |
-| Tombol Submit | Tap **Submit** |
-| **Laporan langsung Approved — badge "Via Admin"** | [PAUSE] |
+| Waktu | 🖥️ Visual | 👆 Aksi | 🎙️ Narasi |
+|-------|-----------|---------|-----------|
+| 3:20 | Tab **Buat (+)** di tengah | Tap **Buat (+)** | *"Admin juga bisa buat laporan walk-in untuk mahasiswa yang datang ke pos satpam."* |
+| 3:25 | **AdminCreateReportScreen** | Pilih **HILANG** | |
+| 3:30 | Isi: Rizky Hidayat, 241111030, FTI, Kacamata Oakley, Aksesoris, Lapangan Basket | [Isi form] | |
+| 3:40 | **Switch ke MENEMUKAN** | **Tunjukin — Titik Penitipan muncul!** | *"Beralih ke Menemukan — field Titik Penitipan muncul otomatis tanpa pindah halaman."* |
+| 3:45 | Switch balik ke HILANG | Titipan hilang | *"Kembali ke Hilang — Titipan hilang karena khusus untuk barang temuan."* |
+| 3:50 | Submit | **Langsung Approved — badge Via Admin** | *"Laporan walk-in langsung disetujui dengan badge Via Admin."* |
 
 ---
 
 ## Scene 5 — Selesaikan Laporan
 
-| 🖥️ Visual di Layar | 👆 Aksi |
-|--------------------|---------|
-| Tab bar — icon Laporan (tab ke-2) | Tap **Tab "Laporan"** |
-| **AdminReportsScreen** — semua laporan | Filter **"Aktif"** |
-| List laporan aktif | Pilih laporan → tap |
-| Tombol "Selesaikan" | Tap **"Selesaikan"** |
-| Status berubah jadi **"Selesai"** | Kembali ke Dashboard |
-| **Dashboard — stat cards berubah** | [PAUSE] |
+| Waktu | 🖥️ Visual | 👆 Aksi | 🎙️ Narasi |
+|-------|-----------|---------|-----------|
+| 4:05 | Tab **Laporan** (ke-2) | Tap Tab Laporan | *"Admin bisa menyelesaikan laporan yang sudah tertangani."* |
+| 4:10 | Filter **Aktif** → pilih laporan → tap | | |
+| 4:15 | Tombol "Selesaikan" | Tap **"Selesaikan"** | *"Status berubah menjadi Selesai."* |
+| 4:20 | Kembali ke Dashboard | Stat cards berubah | |
 
 ---
 
 ## Scene 6 — Drawer & Logout
 
-| 🖥️ Visual di Layar | 👆 Aksi |
-|--------------------|---------|
-| Dashboard — icon ☰ (pojok kiri atas) | Tap **☰** |
-| **Drawer terbuka dari kiri** — menu: Beranda, Tentang Cari.In, Keluar | [Tunjukin isi Drawer] |
-| Menu "Tentang Cari.In" | Tap **"Tentang Cari.In"** |
-| **AboutScreen** — info app: Versi 1.0.0, package, stack | [Tunjukin] |
-| Icon ☰ | Tap **☰** lagi — Drawer masih bisa dibuka |
-| Menu "Beranda" | Tap **"Beranda"** — balik ke Dashboard |
-| Icon ☰ | Tap **☰** |
-| Menu "Keluar" | Tap **"Keluar"** |
-| Alert konfirmasi | Tap **"Keluar"** (konfirmasi) |
-| **Kembali ke RoleSelection** | [END RECORD] ✅ |
+| Waktu | 🖥️ Visual | 👆 Aksi | 🎙️ Narasi |
+|-------|-----------|---------|-----------|
+| 4:30 | Dashboard — ☰ pojok kiri | Tap **☰** | *"Navigasi Admin menggunakan Drawer yang bisa dibuka dengan ikon ☰."* |
+| 4:35 | **Drawer** — Beranda, Tentang, Keluar | [Tunjukin] | *"Di dalam Drawer ada Beranda, Tentang Cari.In, dan Keluar."* |
+| 4:40 | Tap **"Tentang Cari.In"** | AboutScreen — info app | |
+| 4:45 | ☰ → **"Beranda"** | Balik ke Dashboard | |
+| 4:50 | ☰ → **"Keluar"** | Konfirmasi → logout | *"Logout — kembali ke pemilihan peran."* |
+| 4:55 | **Kembali ke RoleSelection** | ✅ SELESAI | |
