@@ -109,16 +109,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         setSession(data.session);
         setRoleHint(inferRoleFromSession(data.session));
-        if (data.session) {
-          void fetchProfile()
-            .then((profile) => {
-              if (!mounted) return;
-              setUserProfile(profile);
-            })
-            .catch(() => {
-              // Profile loading is non-blocking; fallback role stays active.
-            });
-        }
+        // IND-001: Skip profile fetch here — onAuthStateChange always fires on
+        // startup (SIGNED_IN/SIGNED_OUT) and handles profile loading,
+        // avoiding a redundant double fetch.
       } catch (error: unknown) {
         if (isInvalidRefreshTokenError(error)) {
           setSession(null);
