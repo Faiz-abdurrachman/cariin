@@ -1,742 +1,562 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cariin - Presentation</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    
-    <!-- Phosphor Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    
-    <!-- Chart.js for Data Visualization -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <style>
-        :root {
-            --primary: #2563EB; /* Blue */
-            --teal: #0D9488;
-            --emerald: #059669;
-            --orange: #EA580C;
-            --slate-900: #0F172A;
-            --slate-800: #1E293B;
-            --slate-500: #64748B;
-            --slate-100: #F1F5F9;
-            --bg: #F8FAFC;
-            
-            --font-heading: 'Outfit', sans-serif;
-            --font-body: 'Plus Jakarta Sans', sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: var(--font-body);
-            background-color: var(--bg);
-            color: var(--slate-900);
-            overflow: hidden; 
-        }
-
-        /* Nav & Progress */
-        nav {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            padding: 24px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 100;
-        }
-        .logo { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
-        
-        .progress-container {
-            position: absolute;
-            bottom: 40px; left: 50%;
-            transform: translateX(-50%);
-            display: flex; gap: 8px;
-            z-index: 100;
-            background: white;
-            padding: 10px 20px;
-            border-radius: 100px;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
-        }
-        .dot {
-            width: 8px; height: 8px;
-            border-radius: 4px;
-            background: var(--slate-500);
-            opacity: 0.3;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-        .dot.active {
-            width: 24px;
-            background: var(--primary);
-            opacity: 1;
-        }
-
-        /* Slides Container (Horizontal Scroll Snap) */
-        .slides-wrapper {
-            display: flex;
-            width: 100vw;
-            height: 100vh;
-            overflow-x: auto;
-            overflow-y: hidden;
-            scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
-            -ms-overflow-style: none; 
-            scrollbar-width: none; 
-        }
-        .slides-wrapper::-webkit-scrollbar { display: none; }
-
-        .slide {
-            min-width: 100vw;
-            height: 100vh;
-            scroll-snap-align: start;
-            padding: 80px 100px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            position: relative;
-        }
-
-        /* Typography */
-        h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: -0.02em; }
-        h1 { font-size: 5rem; font-weight: 800; line-height: 1.1; margin-bottom: 24px; }
-        h2 { font-size: 3.5rem; font-weight: 700; line-height: 1.2; margin-bottom: 32px; color: var(--slate-900); }
-        h3 { font-size: 1.2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--primary); margin-bottom: 16px; }
-        p { font-size: 1.25rem; line-height: 1.6; color: var(--slate-500); }
-
-        .highlight { color: var(--primary); }
-        .highlight-teal { color: var(--teal); }
-
-        /* Layout Grids */
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; height: 100%; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-
-        /* Modern UI Cards (Editorial Style) */
-        .card {
-            background: #FFFFFF;
-            border-radius: 24px;
-            padding: 40px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-            border: 1px solid rgba(226, 232, 240, 0.8);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .card-icon {
-            width: 56px; height: 56px;
-            border-radius: 16px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.75rem;
-            margin-bottom: 24px;
-        }
-
-        .bg-blue-light { background: #EFF6FF; color: var(--primary); }
-        .bg-teal-light { background: #F0FDFA; color: var(--teal); }
-        .bg-orange-light { background: #FFF7ED; color: var(--orange); }
-        .bg-emerald-light { background: #ECFDF5; color: var(--emerald); }
-
-        /* Data Viz Containers */
-        .chart-container {
-            background: #FFFFFF;
-            border-radius: 24px;
-            padding: 30px;
-            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
-            border: 1px solid var(--slate-100);
-            height: 320px;
-            display: flex;
-            flex-direction: column;
-        }
-        .chart-container h4 {
-            font-size: 1.1rem;
-            color: var(--slate-500);
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        /* Stat Numbers */
-        .stat-box { display: flex; flex-direction: column; gap: 8px; }
-        .stat-num { font-family: var(--font-heading); font-size: 4rem; font-weight: 800; line-height: 1; }
-        .stat-label { font-size: 1rem; font-weight: 600; color: var(--slate-500); text-transform: uppercase; letter-spacing: 1px; }
-
-        /* Tech Stack / List */
-        .clean-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
-        .clean-list li {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            font-size: 1.2rem;
-            font-weight: 500;
-            color: var(--slate-800);
-            padding: 16px;
-            background: #FFFFFF;
-            border-radius: 16px;
-            border: 1px solid var(--slate-100);
-        }
-
-        .pill-group { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
-        .pill { 
-            padding: 8px 20px; 
-            border-radius: 100px; 
-            font-size: 0.95rem; 
-            font-weight: 600; 
-            background: #FFFFFF; 
-            border: 1px solid var(--slate-100); 
-            color: var(--slate-500); 
-            display: flex; align-items: center; gap: 8px;
-        }
-
-        /* Architecture Flow / Code */
-        .code-box {
-            background: var(--slate-900);
-            color: white;
-            padding: 30px;
-            border-radius: 24px;
-            font-family: var(--font-mono);
-            font-size: 1rem;
-            line-height: 1.6;
-            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.15);
-            overflow: auto;
-        }
-        
-        /* Table Styles */
-        table.modern-table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-        }
-        table.modern-table th, table.modern-table td {
-            padding: 16px;
-            text-align: left;
-            border-bottom: 1px solid var(--slate-100);
-        }
-        table.modern-table th { background: var(--slate-100); color: var(--slate-500); font-weight: 600; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
-
-        /* Controls hint */
-        .controls-hint {
-            position: fixed;
-            bottom: 40px; right: 40px;
-            display: flex; gap: 10px;
-            z-index: 100;
-        }
-        .key-btn {
-            width: 40px; height: 40px;
-            border-radius: 12px;
-            background: #FFFFFF;
-            border: 1px solid var(--slate-100);
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            color: var(--slate-500);
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .key-btn:hover { background: var(--slate-100); color: var(--primary); }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cari.In — Presentasi</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <nav>
-        <div class="logo">Cari<span class="highlight">.In</span></div>
-        <div style="font-weight: 600; color: var(--slate-500);">Mobile Programming</div>
-    </nav>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="ic-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.73 21a2 2 0 0 1-3.46 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ic-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="18" x2="12" y2="18.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ic-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ic-lost" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="11" x2="14" y2="11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="ic-found" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-filter" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ic-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="2 17 12 22 22 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="2 12 12 17 22 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-warning" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="9" x2="12" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="17" x2="12.01" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="ic-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22,6 12,13 2,6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-bar-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="20" x2="12" y2="4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="6" y1="20" x2="6" y2="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="ic-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><polyline points="12 5 19 12 12 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-map-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ic-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
 
-    <div class="progress-container" id="dots"></div>
+<div class="nav">
+  <div class="nav-logo">Cari<span>.In</span></div>
+  <div class="nav-meta">Mobile Programming · 2026</div>
+</div>
 
-    <div class="controls-hint">
-        <div class="key-btn" onclick="scrollPrev()"><i class="ph ph-caret-left"></i></div>
-        <div class="key-btn" onclick="scrollNext()"><i class="ph ph-caret-right"></i></div>
+<div class="slides-wrapper" id="slider">
+
+  <!-- ═══ SLIDE 1 — Judul ═══ -->
+  <section class="slide hero-center">
+    <img src="logo.png" alt="Cari.In Logo" class="hero-logo anim anim-d1">
+    <h1 class="hero-title anim anim-d2">Cari<span>.In</span></h1>
+    <p class="hero-desc anim anim-d3">Aplikasi Lost &amp; Found Kampus Berbasis Mobile<br>Universitas Nahdlatul Ulama Yogyakarta</p>
+    <div class="hero-meta anim anim-d4">
+      <div class="hero-tag">Faiz Abdurrachman — 241111021</div>
+      <div class="hero-tag">Dosen: Yana Hendriana</div>
+      <div class="hero-tag">Informatika · Semester 4</div>
+    </div>
+    <p style="font-style:italic; color:var(--gray-400); margin-top: 24px; font-size:1.05rem;" class="anim anim-d5">
+      Cariin barangmu di kampus.
+    </p>
+    <div class="slide-footer">1 / 14</div>
+  </section>
+
+  <!-- ═══ SLIDE 2 — Latar Belakang ═══ -->
+  <section class="slide">
+    <div class="split">
+      <div>
+        <div class="slide-label anim">Masalah</div>
+        <h2 class="slide-title anim anim-d1">Kehilangan Barang<br>di <span>Kampus</span></h2>
+        <ul class="problem-list anim anim-d2">
+          <li><span class="idx">1</span> Info tersebar di grup WhatsApp &mdash; cepat tenggelam, sulit dicari</li>
+          <li><span class="idx">2</span> Format laporan tidak seragam, pencocokan barang sulit</li>
+          <li><span class="idx">3</span> Tidak ada alur verifikasi klaim barang yang jelas</li>
+          <li><span class="idx">4</span> Nomor HP pribadi terekspos di grup publik</li>
+        </ul>
+      </div>
+      <div>
+        <div class="highlight-box anim anim-d3">
+          <h4>Kebutuhan</h4>
+          <p>Satu platform terpusat untuk melapor, mencari, memverifikasi, dan berkomunikasi — tanpa membagikan data pribadi.</p>
+        </div>
+        <div style="margin-top: 32px; display: flex; gap: 16px;" class="anim anim-d4">
+          <div style="flex:1; text-align:center; padding:20px; background:white; border-radius:var(--radius); box-shadow:var(--shadow-sm);">
+            <div style="font-size:2rem; font-weight:800; color:var(--red);">67%</div>
+            <div style="font-size:0.8rem; color:var(--gray-500); margin-top:4px;">Masih lewat satpam</div>
+          </div>
+          <div style="flex:1; text-align:center; padding:20px; background:white; border-radius:var(--radius); box-shadow:var(--shadow-sm);">
+            <div style="font-size:2rem; font-weight:800; color:var(--blue);">28%</div>
+            <div style="font-size:0.8rem; color:var(--gray-500); margin-top:4px;">Lewat WhatsApp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">2 / 14</div>
+  </section>
+
+  <!-- ═══ SLIDE 3 — Validasi Masalah ═══ -->
+  <section class="slide">
+    <div class="slide-label anim">Survei</div>
+    <h2 class="slide-title anim anim-d1">Hasil Survei <span>39 Mahasiswa</span> UNU</h2>
+
+    <div class="grid-4" style="margin-top: 32px;">
+      <div class="card anim anim-d2" style="text-align:center;">
+        <div class="stat-num">51%</div>
+        <div class="stat-label">Pernah kehilangan<br>barang di kampus</div>
+      </div>
+      <div class="card anim anim-d3" style="text-align:center;">
+        <div class="stat-num teal">41%</div>
+        <div class="stat-label">Pernah menemukan<br>barang orang lain</div>
+      </div>
+      <div class="card anim anim-d4" style="text-align:center;">
+        <div class="stat-num orange">67%</div>
+        <div class="stat-label">Mencari lewat<br>satpam kampus</div>
+      </div>
+      <div class="card anim anim-d5" style="text-align:center;">
+        <div class="stat-num teal">82%</div>
+        <div class="stat-label">Nyaman pakai<br>email kampus</div>
+      </div>
     </div>
 
-    <div class="slides-wrapper" id="slider">
+    <div style="margin-top: 36px; padding: 20px 28px; background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--gray-200); display: flex; align-items: center; gap: 16px;">
+      <span style="font-weight:700; color:var(--gray-500); font-size:0.85rem; white-space:nowrap;">BARANG SERING HILANG:</span>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <span class="tag blue">Kunci kendaraan</span>
+        <span class="tag blue">Charger</span>
+        <span class="tag blue">Dompet</span>
+        <span class="tag teal">Earphone</span>
+        <span class="tag teal">Botol minum</span>
+      </div>
+    </div>
+    <div class="slide-footer">3 / 14</div>
+  </section>
 
-        <!-- Slide 1: Cover -->
-        <section class="slide">
-            <div style="display: flex; align-items: center; gap: 60px; max-width: 1100px;">
-                <img src="../../assets/logo.png" alt="Cari.In Logo" style="width: 200px; height: 200px; object-fit: contain; border-radius: 40px; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.15);" />
-                <div style="flex: 1;">
-                    <h3>Platform Inovasi Kampus</h3>
-                    <h1>Cariin: Sistem <span class="highlight">Lost & Found</span> Terintegrasi.</h1>
-                    <p style="font-size: 1.5rem; max-width: 600px; margin-bottom: 40px;">Solusi digital modern untuk mengatasi masalah kehilangan barang di lingkungan Universitas Nahdlatul Ulama Yogyakarta.</p>
-                    
-                    <div class="pill-group">
-                        <div class="pill"><i class="ph-fill ph-user-circle"></i> Faiz Abdurrachman (241111021)</div>
-                        <div class="pill"><i class="ph-fill ph-calendar-blank"></i> Semester 4</div>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <!-- ═══ SLIDE 4 — Solusi ═══ -->
+  <section class="slide">
+    <div class="slide-label anim">Solusi</div>
+    <h2 class="slide-title anim anim-d1"><span>Cari.In</span> sebagai Platform Terpusat</h2>
 
-        <!-- Slide 2: Masalah -->
-        <section class="slide">
-            <div class="grid-2">
-                <div>
-                    <h3>Problem Statement</h3>
-                    <h2>Realitas <span style="color: var(--orange);">Saat Ini</span></h2>
-                    <p>Mahasiswa sering panik saat kehilangan barang, namun sistem yang ada tidak mendukung pencarian yang efisien.</p>
-                </div>
-                
-                <div class="card" style="background: var(--slate-900); color: white;">
-                    <ul class="clean-list" style="color: white;">
-                        <li style="background: rgba(255,255,255,0.05); border: none; color: white;">
-                            <i class="ph-fill ph-whatsapp-logo" style="color: #22C55E; font-size: 1.5rem;"></i>
-                            <div><b>Grup WA:</b> Laporan tertumpuk obrolan lain & tidak terstruktur.</div>
-                        </li>
-                        <li style="background: rgba(255,255,255,0.05); border: none; color: white;">
-                            <i class="ph-fill ph-detective" style="color: var(--orange); font-size: 1.5rem;"></i>
-                            <div><b>Pencarian Sulit:</b> Tidak bisa lacak laporan lama, tidak ada history.</div>
-                        </li>
-                        <li style="background: rgba(255,255,255,0.05); border: none; color: white;">
-                            <i class="ph-fill ph-shield-warning" style="color: #EF4444; font-size: 1.5rem;"></i>
-                            <div><b>Klaim Palsu & Privasi:</b> Nomor HP pribadi terekspos di grup publik.</div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+    <table class="comp-table anim anim-d2" style="margin-top: 28px;">
+      <thead>
+        <tr><th style="width:40%;">Masalah</th><th>Solusi di Cari.In</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Informasi tercecer</td><td class="sol">Feed laporan yang terstruktur &amp; terverifikasi</td></tr>
+        <tr><td>Sulit mencari laporan</td><td class="sol">Search + filter tipe &amp; kategori</td></tr>
+        <tr><td>Klaim palsu</td><td class="sol">Akun email kampus + moderasi admin</td></tr>
+        <tr><td>Privasi nomor HP</td><td class="sol">Chat langsung dalam aplikasi</td></tr>
+        <tr><td>Laporan tidak seragam</td><td class="sol">Form khusus Lost &amp; Found</td></tr>
+        <tr><td>Walk-in ke pos satpam</td><td class="sol">Admin dapat membuat laporan walk-in</td></tr>
+      </tbody>
+    </table>
+    <div class="slide-footer">4 / 14</div>
+  </section>
 
-        <!-- Slide 3: Validasi Data (Survey) -->
-        <section class="slide">
-            <div class="grid-2">
-                <div>
-                    <h3>Market Validation</h3>
-                    <h2>Survei <span class="highlight">38 Mahasiswa</span> UNU</h2>
-                    <p style="margin-bottom: 40px;">Data menunjukkan bahwa kehilangan barang adalah masalah nyata dan sistem WhatsApp grup saat ini tidak efektif.</p>
-                    
-                    <div style="display: flex; gap: 40px;">
-                        <div class="stat-box">
-                            <span class="stat-num highlight">47%</span>
-                            <span class="stat-label">Mencari via Satpam</span>
-                        </div>
-                        <div class="stat-box">
-                            <span class="stat-num highlight-teal">84%</span>
-                            <span class="stat-label">Nyaman Email Kampus</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div style="display: flex; flex-direction: column; gap: 24px;">
-                    <!-- Chart 1: Donut -->
-                    <div class="chart-container" style="height: 250px;">
-                        <h4>Proporsi Pengalaman Kehilangan Barang</h4>
-                        <div style="position: relative; height: 100%; width: 100%;">
-                            <canvas id="lossChart"></canvas>
-                        </div>
-                    </div>
-                    <!-- Chart 2: Bar -->
-                    <div class="chart-container" style="height: 250px;">
-                        <h4>Top Barang Paling Sering Hilang</h4>
-                        <div style="position: relative; height: 100%; width: 100%;">
-                            <canvas id="itemsChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <!-- ═══ SLIDE 5 — Alur ═══ -->
+  <section class="slide">
+    <div class="slide-label anim">Alur</div>
+    <h2 class="slide-title anim anim-d1">Dari Laporan Sampai<br>Barang <span class="teal">Ditemukan</span></h2>
 
-        <!-- Slide 4: UVP -->
-        <section class="slide">
-            <div style="text-align: center; margin-bottom: 60px;">
-                <h3>Unique Value Proposition</h3>
-                <h2>Solusi yang <span class="highlight">Kami Tawarkan</span></h2>
-            </div>
-            
-            <div class="grid-3">
-                <div class="card">
-                    <div class="card-icon bg-blue-light"><i class="ph-fill ph-shield-check"></i></div>
-                    <h4 style="font-size: 1.5rem; margin-bottom: 12px;">Keamanan Identitas</h4>
-                    <p style="font-size: 1.1rem;">Registrasi hanya untuk email <b>@student.unu-jogja.ac.id</b>. Mencegah klaim palsu.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon bg-teal-light"><i class="ph-fill ph-chat-circle-text"></i></div>
-                    <h4 style="font-size: 1.5rem; margin-bottom: 12px;">Privasi Terjaga</h4>
-                    <p style="font-size: 1.1rem;">Fitur <b>In-App Chat Realtime</b>. Mahasiswa bisa ngobrol tanpa mengekspos nomor WA.</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon bg-orange-light"><i class="ph-fill ph-users-three"></i></div>
-                    <h4 style="font-size: 1.5rem; margin-bottom: 12px;">Admin Moderation</h4>
-                    <p style="font-size: 1.1rem;">Laporan difilter admin. Fitur <b>Walk-in Report</b> untuk pelaporan fisik di satpam.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Slide 5: Design System -->
-        <section class="slide">
-            <div class="grid-2">
-                <div>
-                    <h3>Design System</h3>
-                    <h2>Psikologi <span class="highlight-teal">Calm Campus</span></h2>
-                    <p>Mahasiswa panik saat kehilangan barang. Kami mendesain UI untuk menurunkan detak jantung dan tidak memicu kecemasan.</p>
-                    <p style="margin-top: 10px;"><i>SEBELUM: zinc-950 (formal, berat) → SESUDAH: blue & teal (menenangkan).</i></p>
-                </div>
-                
-                <div style="display: flex; flex-direction: column; gap: 16px;">
-                    <div style="display: flex; align-items: center; gap: 24px;">
-                        <div style="width: 80px; height: 80px; background: var(--primary); border-radius: 16px;"></div>
-                        <div><h4 style="font-size: 1.2rem;">Primary Blue</h4><p style="font-size: 1rem;">Trust, calm, turunkan detak jantung.</p></div>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 24px;">
-                        <div style="width: 80px; height: 80px; background: var(--teal); border-radius: 16px;"></div>
-                        <div><h4 style="font-size: 1.2rem;">Teal Sage</h4><p style="font-size: 1rem;">Admin area. Profesional, authority.</p></div>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 24px;">
-                        <div style="width: 80px; height: 80px; background: var(--orange); border-radius: 16px;"></div>
-                        <div><h4 style="font-size: 1.2rem;">Lost Orange</h4><p style="font-size: 1rem;">Urgensi tanpa panic trigger (hindari merah pure).</p></div>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 24px;">
-                        <div style="width: 80px; height: 80px; background: var(--emerald); border-radius: 16px;"></div>
-                        <div><h4 style="font-size: 1.2rem;">Found Emerald</h4><p style="font-size: 1rem;">Relief, healing, positif.</p></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Slide 6: Tech Stack -->
-        <section class="slide">
-            <div class="grid-2">
-                <div>
-                    <h3>Architecture</h3>
-                    <h2>Tech <span class="highlight">Stack</span></h2>
-                    <p style="margin-bottom: 32px;">Menggunakan ekosistem modern untuk performa maksimal dan DX (Developer Experience) terbaik.</p>
-                    <div class="card bg-blue-light" style="padding: 24px;">
-                        <h4 style="margin-bottom: 8px;">Frontend (Mobile)</h4>
-                        <p style="color: var(--primary); font-weight: 500;">React Native 0.81 • Expo SDK 54 • TypeScript 5.9 • Zustand v5 • NativeWind v4</p>
-                    </div>
-                    <div class="card bg-teal-light" style="padding: 24px; margin-top: 16px;">
-                        <h4 style="margin-bottom: 8px;">Backend (BaaS)</h4>
-                        <p style="color: var(--teal); font-weight: 500;">Supabase Auth • PostgresDB • Storage • Realtime</p>
-                    </div>
-                    <div class="card" style="padding: 24px; margin-top: 16px; display: flex; gap: 16px;">
-                        <div style="flex: 1; text-align: center; padding: 12px; background: #F0FDFA; border-radius: 12px;">
-                            <div style="font-size: 1.5rem; font-weight: 800; color: var(--teal);">SecureStore</div>
-                            <div style="font-size: 0.85rem; color: var(--slate-500);">Token JWT terenkripsi</div>
-                        </div>
-                        <div style="flex: 1; text-align: center; padding: 12px; background: #EFF6FF; border-radius: 12px;">
-                            <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary);">AsyncStorage</div>
-                            <div style="font-size: 0.85rem; color: var(--slate-500);">Feed cache offline</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="code-box">
-                    <div style="color: #60A5FA;">// The Stack Blueprint</div>
-                    <div>FRONTEND:    Expo/React Native → Mobile App</div>
-                    <div>AUTH:        Supabase Auth → JWT</div>
-                    <div>DATABASE:    Supabase Postgres → 5 tabel + RLS</div>
-                    <div>STORAGE:     Supabase Storage → 3 bucket</div>
-                    <div>REALTIME:    Supabase Realtime → Chat + Notif</div>
-                    <div>BUILD:       EAS Cloud → APK (Android)</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Slide 7: Database & Security -->
-        <section class="slide">
-            <div class="grid-2">
-                <div class="code-box" style="font-size: 0.9rem;">
-                    <div style="color: #60A5FA;">-- Row Level Security (RLS)</div>
-                    <div style="color: #A78BFA;">CREATE POLICY</div> <div>reports_select_public ON public.reports</div>
-                    <div style="color: #A78BFA;">FOR SELECT USING</div> <div>(</div>
-                    <div>  status IN ('approved','resolved') <span style="color: #94A3B8;">-- publik</span></div>
-                    <div>  OR user_id = auth.uid()           <span style="color: #94A3B8;">-- milik sendiri</span></div>
-                    <div>  OR public.is_admin()              <span style="color: #94A3B8;">-- admin bypass</span></div>
-                    <div>);</div>
-                    <br>
-                    <div style="color: #60A5FA;">// Database Triggers</div>
-                    <div><span style="color: #34D399;">✓</span> trg_on_auth_user_created  <span style="color: #94A3B8;">→ auto-create profile</span></div>
-                    <div><span style="color: #34D399;">✓</span> trg_update_conversation   <span style="color: #94A3B8;">→ auto-update last_msg</span></div>
-                    <div><span style="color: #34D399;">✓</span> trg_notify_new_message    <span style="color: #94A3B8;">→ auto-insert notif</span></div>
-                </div>
-                
-                <div>
-                    <h3>Security Layer</h3>
-                    <h2>RLS & <span class="highlight">Triggers</span></h2>
-                    <p style="margin-bottom: 24px;">Keamanan 4 layer memastikan data terlindungi. Mahasiswa tidak bisa sembarangan mengedit data orang lain.</p>
-                    
-                    <ul class="clean-list">
-                        <li><b>Auth Layer:</b> JWT + Validasi Email @student</li>
-                        <li><b>Database Layer:</b> Row Level Security (RLS) di 5 tabel</li>
-                        <li><b>Admin Ops:</b> RPC Security Definer (bypass RLS secara aman)</li>
-                        <li><b>Automation:</b> PostgreSQL Triggers untuk notifikasi otomatis</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Slide 8: Navigasi -->
-        <section class="slide">
-            <div style="text-align: center; margin-bottom: 40px;">
-                <h3>User Experience</h3>
-                <h2>Arsitektur <span class="highlight">Navigasi</span></h2>
-            </div>
-            
-            <div class="card code-box" style="margin: 0 auto; max-width: 900px; display: flex; gap: 40px; font-size: 1rem;">
-                <div style="flex: 1;">
-                    <div style="color: #60A5FA; margin-bottom: 10px;">// Mahasiswa (Bottom Tabs)</div>
-                    <div>├── 🏠 Home → Detail | ChatRoom | UserProfile</div>
-                    <div>├── 💬 Pesan → Inbox | ChatRoom | Notifikasi</div>
-                    <div>├── <span style="color: var(--emerald);">➕ Buat (FAB Modal)</span></div>
-                    <div>├── 📄 Laporanku → Edit | Detail</div>
-                    <div>└── 👤 Profil → Settings | Help | UserProfile</div>
-                </div>
-                <div style="flex: 1;">
-                    <div style="color: #FBBF24; margin-bottom: 10px;">// Admin (Drawer + Bottom Tab)</div>
-                    <div style="color: #94A3B8;">☰ Drawer: Beranda · Tentang · Keluar</div>
-                    <div style="height: 12px;"></div>
-                    <div>├── 📊 Dashboard → Review</div>
-                    <div>├── 📋 Semua Laporan</div>
-                    <div>├── <span style="color: var(--emerald);">➕ Buat (Walk-in Report)</span></div>
-                    <div>├── 💬 Pesan → ChatRoom</div>
-                    <div>└── 👤 Profil → Logout</div>
-                </div>
-            </div>
-            <p style="text-align: center; margin-top: 24px;">Tiga pola navigasi sesuai requirement dosen: <b>Stack</b> (auth) + <b>Tab</b> (mahasiswa) + <b>Drawer</b> (admin) dengan FAB *raised* di tengah.</p>
-        </section>
-
-        <!-- Slide 9: Fitur Role -->
-        <section class="slide">
-            <div class="grid-2">
-                <div>
-                    <h3 style="color: var(--primary);">11 Fitur Mahasiswa</h3>
-                    <ul class="clean-list" style="font-size: 1rem;">
-                        <li><i class="ph-fill ph-check-circle highlight"></i> Register Email Kampus</li>
-                        <li><i class="ph-fill ph-check-circle highlight"></i> Feed Laporan Publik (Filter & Search)</li>
-                        <li><i class="ph-fill ph-check-circle highlight"></i> Detail (Foto, Lokasi, Deskripsi)</li>
-                        <li><i class="ph-fill ph-check-circle highlight"></i> Create Lost (Kategori Grid) & Found</li>
-                        <li><i class="ph-fill ph-check-circle highlight"></i> Chat Realtime & In-App Notification</li>
-                        <li><i class="ph-fill ph-check-circle highlight"></i> Kelola Laporan (Edit, Hapus, Selesai)</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 style="color: var(--teal);">6 Fitur Admin</h3>
-                    <ul class="clean-list" style="font-size: 1rem;">
-                        <li><i class="ph-fill ph-check-circle highlight-teal"></i> Dashboard Statistik (4 Cards)</li>
-                        <li><i class="ph-fill ph-check-circle highlight-teal"></i> Review Laporan (Approve/Reject + Alasan)</li>
-                        <li><i class="ph-fill ph-check-circle highlight-teal"></i> Semua Laporan (Filter Status)</li>
-                        <li><i class="ph-fill ph-check-circle highlight-teal"></i> Walk-in Report (Input Manual Mahasiswa)</li>
-                        <li><i class="ph-fill ph-check-circle highlight-teal"></i> Chat Admin to Pelapor</li>
-                        <li><i class="ph-fill ph-check-circle highlight-teal"></i> Trigger Auto-Notifikasi ke Pelapor</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Slide 10: Chat Realtime -->
-        <section class="slide">
-            <div class="grid-2">
-                <div class="flow-box code-box">
-                    <div style="color: #60A5FA; margin-bottom: 16px;">// Supabase Realtime WebSocket</div>
-                    <div>User A: <span style="color: #34D399;">Kirim Pesan</span></div>
-                    <div style="margin-left: 20px; color: #94A3B8;">↓ (INSERT into messages)</div>
-                    <div>Database: <span style="color: #FBBF24;">Trigger Notif & Broadcast</span></div>
-                    <div style="margin-left: 20px; color: #94A3B8;">↓ (postgres_changes channel)</div>
-                    <div>User B: <span style="color: #A78BFA;">Pesan Muncul Instan (No Refresh)</span></div>
-                </div>
-
-                <div>
-                    <h3>Realtime Engine</h3>
-                    <h2>Chat <span class="highlight-teal">Tanpa Refresh</span></h2>
-                    <p style="margin-bottom: 32px;">Memanfaatkan <b>Supabase Realtime</b>, pesan akan langsung muncul di sisi penerima layaknya aplikasi WhatsApp.</p>
-                    
-                    <table class="modern-table">
-                        <tr><th>Aspek</th><th>Implementasi</th></tr>
-                        <tr><td>Channel</td><td><code style="background: var(--slate-100); padding: 4px;">supabase.channel('messages:ID')</code></td></tr>
-                        <tr><td>Event</td><td><code style="background: var(--slate-100); padding: 4px;">postgres_changes</code> → INSERT</td></tr>
-                        <tr><td>Notifikasi</td><td>Trigger <code style="background: var(--slate-100); padding: 4px;">trg_notify_new_message</code></td></tr>
-                        <tr><td>Bell Badge</td><td><code style="background: var(--slate-100); padding: 4px;">NotifContext</code> polling tiap 15 detik</td></tr>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- Slide 11: Statistik Aplikasi -->
-        <section class="slide">
-            <div style="text-align: center; margin-bottom: 60px;">
-                <h3>Production Ready</h3>
-                <h2>Capaian <span class="highlight">Aplikasi</span></h2>
-            </div>
-            
-            <div class="grid-3">
-                <div class="chart-container" style="height: 350px;">
-                    <h4>Implementasi Fitur & Screen</h4>
-                    <div style="position: relative; height: 100%; width: 100%;">
-                        <canvas id="featuresChart"></canvas>
-                    </div>
-                </div>
-                
-                <div class="card" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: var(--slate-900); color: white;">
-                    <i class="ph-fill ph-database" style="font-size: 3rem; color: #60A5FA; margin-bottom: 16px;"></i>
-                    <div class="stat-num" style="color: white; margin-bottom: 8px;">Data Real</div>
-                    <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid #334155; width: 100%; text-align: left; padding-left: 20px;">
-                        <div style="font-weight: 600; color: #CBD5E1;">4 Users & 10 Reports</div>
-                        <div style="font-weight: 600; color: #CBD5E1; margin-top: 8px;">6 Conversations</div>
-                        <div style="font-weight: 600; color: #CBD5E1; margin-top: 8px;">25 Notifications</div>
-                    </div>
-                </div>
-
-                <div class="card" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: var(--emerald); color: white;">
-                    <i class="ph-fill ph-android-logo" style="font-size: 3rem; color: white; margin-bottom: 16px;"></i>
-                    <div class="stat-num" style="color: white; margin-bottom: 8px;">76<span style="font-size: 1.5rem;">MB</span></div>
-                    <div class="stat-label" style="color: rgba(255,255,255,0.8);">APK Production Size</div>
-                    <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.2); width: 100%;">
-                        <div style="font-weight: 600; color: white;">✓ expo-doctor 18/18 passed</div>
-                        <div style="font-weight: 600; color: white; margin-top: 8px;">✓ 0 TypeScript/ESLint Errors</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Slide 12: Demo Flow -->
-        <section class="slide">
-            <div style="text-align: center; margin-bottom: 40px;">
-                <h3>Showcase</h3>
-                <h2>Skenario <span class="highlight">Demo 5 Menit</span></h2>
-            </div>
-            
-            <table class="modern-table" style="max-width: 900px; margin: 0 auto;">
-                <tr><th>Waktu</th><th>Aktor</th><th>Aksi</th></tr>
-                <tr><td>0:00</td><td>—</td><td>Splash → Role Selection</td></tr>
-                <tr><td>0:15</td><td>Mahasiswa</td><td>Login → Home Feed</td></tr>
-                <tr><td>0:45</td><td>Mahasiswa</td><td>Filter + Detail Laporan</td></tr>
-                <tr><td>1:15</td><td>Mahasiswa</td><td>Buat Laporan (Upload Foto + Kategori + Submit)</td></tr>
-                <tr><td>2:00</td><td>Admin</td><td>Login → Dashboard Review</td></tr>
-                <tr><td>2:30</td><td>Admin</td><td>Review + Approve Laporan</td></tr>
-                <tr><td>3:00</td><td>Mahasiswa</td><td>Cek Notifikasi + Buka Inbox + Chat Realtime</td></tr>
-                <tr><td>4:00</td><td>Mahasiswa</td><td>MyPosts → Tandai Selesai (Resolved)</td></tr>
-                <tr><td>4:30</td><td>—</td><td>Profile → Logout</td></tr>
-            </table>
-        </section>
-
-        <!-- Slide 13: Deployment -->
-        <section class="slide">
-            <div class="grid-2">
-                <div>
-                    <h3>Deployment</h3>
-                    <h2>Cara <span class="highlight-teal">Install & Build</span></h2>
-                    <p style="margin-bottom: 24px;">Aplikasi dapat dijalankan langsung via Expo Go atau diinstal sebagai APK Production yang sudah jadi.</p>
-                </div>
-                
-                <div style="display: flex; flex-direction: column; gap: 20px;">
-                    <div class="card bg-blue-light" style="padding: 24px;">
-                        <h4 style="margin-bottom: 12px; display: flex; align-items: center; gap: 8px;"><i class="ph-fill ph-rocket-launch"></i> Install via Expo Go</h4>
-                        <p style="font-size: 1rem; color: var(--slate-800);">1. Install Expo Go dari App Store / Play Store<br>2. Scan QR code dari <code>npx expo start</code><br>3. App langsung jalan (no build required)</p>
-                    </div>
-                    <div class="card bg-emerald-light" style="padding: 24px;">
-                        <h4 style="margin-bottom: 12px; display: flex; align-items: center; gap: 8px;"><i class="ph-fill ph-android-logo"></i> Install APK (Android)</h4>
-                        <p style="font-size: 1rem; color: var(--slate-800);">1. Download CariIn-v1.apk (76 MB)<br>2. Buka file → Install → Izinkan unknown sources</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Slide 14: Closing -->
-        <section class="slide">
-            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%;">
-                <div class="card-icon bg-blue-light" style="width: 80px; height: 80px; font-size: 2.5rem; margin-bottom: 32px;"><i class="ph-fill ph-handshake"></i></div>
-                <h1 style="margin-bottom: 16px;">Terima Kasih</h1>
-                <p style="font-size: 1.5rem; margin-bottom: 40px; font-weight: 500;">Aplikasi Cariin siap digunakan.</p>
-                
-                <div style="display: flex; gap: 24px;">
-                    <a href="#" style="text-decoration: none; display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid var(--slate-100); padding: 16px 32px; border-radius: 100px; color: var(--slate-900); font-weight: 600; font-size: 1.1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
-                        <i class="ph-fill ph-github-logo" style="font-size: 1.5rem;"></i> github.com/faiz/cariin
-                    </a>
-                </div>
-            </div>
-        </section>
-
+    <div class="flow anim anim-d2" style="margin-top: 28px; gap: 6px;">
+      <div class="flow-step active">Daftar /<br>Login</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Buat Laporan<br>Lost / Found</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Status:<br>Pending</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step active">Admin<br>Review</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step done">Approve /<br>Reject</div>
+    </div>
+    <div class="flow anim anim-d3" style="margin-top: 16px; gap: 6px;">
+      <div class="flow-step done">Notifikasi<br>ke User</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Tampil di<br>Feed Publik</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Chat<br>Realtime</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step done">Tandai<br>Selesai</div>
     </div>
 
-    <!-- JS for Charts and Scroll -->
-    <script>
-        Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
-        Chart.defaults.color = '#64748B';
-        
-        // Chart 1: Donut Chart
-        const ctxLoss = document.getElementById('lossChart').getContext('2d');
-        new Chart(ctxLoss, {
-            type: 'doughnut',
-            data: {
-                labels: ['Pernah (23 orang / 61%)', 'Tidak Pernah (15 orang / 39%)'],
-                datasets: [{
-                    data: [23, 15],
-                    backgroundColor: ['#2563EB', '#F1F5F9'],
-                    borderWidth: 0,
-                    hoverOffset: 4
-                }]
-            },
-            options: { responsive: true, maintainAspectRatio: false, cutout: '75%', plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20 } } } }
-        });
+    <p style="text-align:center; margin-top: 28px; font-size:0.9rem; color:var(--gray-500);" class="anim anim-d4">
+      Admin juga dapat membuat laporan langsung untuk kasus walk-in di pos kampus.
+    </p>
+    <div class="slide-footer">5 / 14</div>
+  </section>
 
-        // Chart 2: Bar Chart
-        const ctxItems = document.getElementById('itemsChart').getContext('2d');
-        new Chart(ctxItems, {
-            type: 'bar',
-            data: {
-                labels: ['Kunci (20)', 'Lainnya (13)', 'Charger (11)', 'Dompet (9)'],
-                datasets: [{
-                    label: 'Jumlah Kasus',
-                    data: [20, 13, 11, 9],
-                    backgroundColor: '#0D9488',
-                    borderRadius: 6,
-                    borderWidth: 0
-                }]
-            },
-            options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, max: 25 }, y: { grid: { display: false } } } }
-        });
+  <!-- ═══ SLIDE 6 — Fitur Mahasiswa ═══ -->
+  <section class="slide">
+    <div class="slide-label anim">Mahasiswa</div>
+    <h2 class="slide-title anim anim-d1">Fitur untuk <span>Mahasiswa</span></h2>
 
-        // Chart 3: Bar Chart (Features)
-        const ctxFeatures = document.getElementById('featuresChart').getContext('2d');
-        new Chart(ctxFeatures, {
-            type: 'bar',
-            data: {
-                labels: ['Screens UI', 'Fitur Mhs', 'Fitur Admin', 'Security Layer'],
-                datasets: [{
-                    label: 'Total',
-                    data: [30, 11, 6, 4],
-                    backgroundColor: ['#2563EB', '#0D9488', '#EA580C', '#64748B'],
-                    borderRadius: 8
-                }]
-            },
-            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#F1F5F9' } }, x: { grid: { display: false } } } }
-        });
+    <div class="grid-2x4 anim anim-d2" style="margin-top: 28px;">
+      <div class="card">
+        <div class="card-icon blue"><svg class="ic ic-lg"><use href="#ic-mail"/></svg></div>
+        <h4>Registrasi Email Kampus</h4>
+        <p>Login hanya untuk @student.unu-jogja.ac.id</p>
+      </div>
+      <div class="card">
+        <div class="card-icon teal"><svg class="ic ic-lg"><use href="#ic-search"/></svg></div>
+        <h4>Feed Pencarian</h4>
+        <p>Search, filter tipe &amp; kategori laporan</p>
+      </div>
+      <div class="card">
+        <div class="card-icon orange"><svg class="ic ic-lg"><use href="#ic-eye"/></svg></div>
+        <h4>Detail Laporan</h4>
+        <p>Foto, lokasi, deskripsi &amp; info pelapor</p>
+      </div>
+      <div class="card">
+        <div class="card-icon emerald"><svg class="ic ic-lg"><use href="#ic-camera"/></svg></div>
+        <h4>Buat Laporan</h4>
+        <p>Form Hilang atau Temuan + unggah foto</p>
+      </div>
+      <div class="card">
+        <div class="card-icon blue"><svg class="ic ic-lg"><use href="#ic-edit"/></svg></div>
+        <h4>Kelola Laporan</h4>
+        <p>Edit, hapus, dan tandai selesai</p>
+      </div>
+      <div class="card">
+        <div class="card-icon teal"><svg class="ic ic-lg"><use href="#ic-chat"/></svg></div>
+        <h4>Chat Realtime</h4>
+        <p>Komunikasi tanpa nomor HP</p>
+      </div>
+      <div class="card">
+        <div class="card-icon orange"><svg class="ic ic-lg"><use href="#ic-bell"/></svg></div>
+        <h4>Notifikasi In-App</h4>
+        <p>Status laporan &amp; pesan baru</p>
+      </div>
+      <div class="card">
+        <div class="card-icon emerald"><svg class="ic ic-lg"><use href="#ic-user"/></svg></div>
+        <h4>Profil &amp; Bantuan</h4>
+        <p>Avatar, pengaturan, FAQ</p>
+      </div>
+    </div>
+    <div class="slide-footer">6 / 14</div>
+  </section>
 
-        // Scroll & Nav Logic
-        const slider = document.getElementById('slider');
-        const slides = document.querySelectorAll('.slide');
-        const dotsContainer = document.getElementById('dots');
-        
-        slides.forEach((_, i) => {
-            const dot = document.createElement('div');
-            dot.className = i === 0 ? 'dot active' : 'dot';
-            dot.onclick = () => scrollToSlide(i);
-            dotsContainer.appendChild(dot);
-        });
-        const dots = document.querySelectorAll('.dot');
+  <!-- ═══ SLIDE 7 — Fitur Admin ═══ -->
+  <section class="slide">
+    <div class="slide-label anim">Admin</div>
+    <h2 class="slide-title anim anim-d1">Moderasi <span class="teal">Laporan Kampus</span></h2>
 
-        function scrollToSlide(index) {
-            slides[index].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
-        }
+    <div class="grid-3 anim anim-d2" style="margin-top: 28px;">
+      <div class="card">
+        <div class="card-icon blue"><svg class="ic ic-lg"><use href="#ic-bar-chart"/></svg></div>
+        <h4>Dashboard Statistik</h4>
+        <p>Pending, disetujui, ditolak, dan total laporan dalam satu layar</p>
+      </div>
+      <div class="card">
+        <div class="card-icon teal"><svg class="ic ic-lg"><use href="#ic-check"/></svg></div>
+        <h4>Approve / Reject</h4>
+        <p>Review laporan dengan alasan penolakan tercatat</p>
+      </div>
+      <div class="card">
+        <div class="card-icon orange"><svg class="ic ic-lg"><use href="#ic-filter"/></svg></div>
+        <h4>Daftar Semua Laporan</h4>
+        <p>Filter status + pencarian di seluruh laporan</p>
+      </div>
+      <div class="card">
+        <div class="card-icon emerald"><svg class="ic ic-lg"><use href="#ic-edit"/></svg></div>
+        <h4>Walk-in Report</h4>
+        <p>Buat laporan atas nama mahasiswa di pos kampus</p>
+      </div>
+      <div class="card">
+        <div class="card-icon blue"><svg class="ic ic-lg"><use href="#ic-bell"/></svg></div>
+        <h4>Notifikasi Otomatis</h4>
+        <p>Kirim notifikasi setelah laporan direview</p>
+      </div>
+      <div class="card">
+        <div class="card-icon teal"><svg class="ic ic-lg"><use href="#ic-check"/></svg></div>
+        <h4>Edit &amp; Selesaikan</h4>
+        <p>Ubah data laporan dan tandai resolved</p>
+      </div>
+      <div class="card">
+        <div class="card-icon emerald">4</div>
+        <h4>Walk-in Report</h4>
+        <p>Buat laporan atas nama mahasiswa di pos kampus</p>
+      </div>
+      <div class="card">
+        <div class="card-icon amber">5</div>
+        <h4>Notifikasi Otomatis</h4>
+        <p>Kirim notifikasi setelah laporan direview</p>
+      </div>
+      <div class="card">
+        <div class="card-icon blue">6</div>
+        <h4>Edit &amp; Selesaikan</h4>
+        <p>Ubah data laporan dan tandai resolved</p>
+      </div>
+    </div>
+    <div class="slide-footer">7 / 14</div>
+  </section>
 
-        function scrollNext() { slider.scrollTo({ left: slider.scrollLeft + slider.clientWidth, behavior: 'smooth' }); }
-        function scrollPrev() { slider.scrollTo({ left: slider.scrollLeft - slider.clientWidth, behavior: 'smooth' }); }
+  <!-- ═══ SLIDE 8 — Teknologi ═══ -->
+  <section class="slide">
+    <div class="slide-label anim">Teknologi</div>
+    <h2 class="slide-title anim anim-d1">Technology <span>Stack</span></h2>
 
-        slider.addEventListener('scroll', () => {
-            const activeIndex = Math.round(slider.scrollLeft / slider.clientWidth);
-            dots.forEach((dot, i) => dot.classList.toggle('active', i === activeIndex));
-        });
+    <div class="tech-row anim anim-d2" style="margin-top: 32px; width: 100%;">
+      <div class="tech-item">
+        <span class="name">Framework</span>
+        <span class="value">React Native 0.81.5</span>
+        <span class="value" style="font-size:0.85rem; color:var(--gray-500);">+ Expo SDK 54</span>
+      </div>
+      <div class="tech-item">
+        <span class="name">Bahasa</span>
+        <span class="value">TypeScript 5.9</span>
+        <span class="value" style="font-size:0.85rem; color:var(--gray-500);">strict mode</span>
+      </div>
+      <div class="tech-item">
+        <span class="name">Navigasi</span>
+        <span class="value">React Navigation v7</span>
+        <span class="value" style="font-size:0.85rem; color:var(--gray-500);">Stack + Tab + Drawer</span>
+      </div>
+      <div class="tech-item">
+        <span class="name">State</span>
+        <span class="value">Context API</span>
+        <span class="value" style="font-size:0.85rem; color:var(--gray-500);">+ Zustand v5</span>
+      </div>
+      <div class="tech-item">
+        <span class="name">Backend</span>
+        <span class="value">Supabase</span>
+        <span class="value" style="font-size:0.85rem; color:var(--gray-500);">Auth · DB · Storage · Realtime</span>
+      </div>
+      <div class="tech-item">
+        <span class="name">Styling</span>
+        <span class="value">RN Styles</span>
+        <span class="value" style="font-size:0.85rem; color:var(--gray-500);">Design tokens · NativeWind</span>
+      </div>
+      <div class="tech-item">
+        <span class="name">Build</span>
+        <span class="value">EAS Build</span>
+        <span class="value" style="font-size:0.85rem; color:var(--gray-500);">Production APK</span>
+      </div>
+    </div>
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); scrollNext(); }
-            else if (e.key === 'ArrowLeft') { e.preventDefault(); scrollPrev(); }
-        });
-    </script>
+    <p style="text-align:center; margin-top: 36px; font-size:0.95rem; color:var(--gray-500);" class="anim anim-d3">
+      Satu codebase untuk Android dan iOS.
+    </p>
+    <div class="slide-footer">8 / 14</div>
+  </section>
+
+  <!-- ═══ SLIDE 9 — Arsitektur ═══ -->
+  <section class="slide">
+    <div class="slide-label anim">Arsitektur</div>
+    <h2 class="slide-title anim anim-d1">Three-Layer <span>Architecture</span></h2>
+
+    <div class="split">
+      <div>
+        <div class="layer top anim anim-d2">
+          <h4>Presentation Layer</h4>
+          <p>Screens, navigators, reusable components</p>
+        </div>
+        <div class="layer-arrow anim anim-d3">↓</div>
+        <div class="layer mid anim anim-d3">
+          <h4>Domain / Service Layer</h4>
+          <p>auth · profile · report · upload · chat · notification</p>
+        </div>
+        <div class="layer-arrow anim anim-d4">↓</div>
+        <div class="layer bot anim anim-d4">
+          <h4>Data Layer</h4>
+          <p>Supabase Auth · PostgreSQL · Storage · Realtime</p>
+        </div>
+      </div>
+      <div class="oop-box anim anim-d2">
+        <h4>Penerapan OOP</h4>
+        <div class="class-hierarchy">
+          <div class="cls abstract">User <span style="color:var(--gray-500);">(abstract)</span></div>
+          <div class="cls" style="padding-left:12px;"><span class="arrow">↳</span> Mahasiswa</div>
+          <div class="cls" style="padding-left:12px;"><span class="arrow">↳</span> Admin</div>
+          <div class="cls abstract" style="margin-top:12px;">ReportModel <span style="color:var(--gray-500);">(abstract)</span></div>
+          <div class="cls" style="padding-left:12px;"><span class="arrow">↳</span> LostReport</div>
+          <div class="cls" style="padding-left:12px;"><span class="arrow">↳</span> FoundReport</div>
+        </div>
+        <p style="font-size:0.85rem; color:var(--gray-500); margin-top:16px; line-height:1.5;">
+          Inheritance · Encapsulation · Polymorphism · Factory Pattern
+        </p>
+      </div>
+    </div>
+    <div class="slide-footer">9 / 14</div>
+  </section>
+
+  <!-- ═══ SLIDE 10 — Database & Keamanan ═══ -->
+  <section class="slide">
+    <div class="slide-label anim">Database</div>
+    <h2 class="slide-title anim anim-d1">Data <span class="teal">Terhubung</span>,<br>Akses Tetap <span>Dibatasi</span></h2>
+
+    <div class="split">
+      <div>
+        <div class="er-box anim anim-d2" style="margin-bottom: 12px; flex-wrap: wrap; justify-content: center;">
+          <div class="er-table">profiles</div>
+          <div class="er-rel">1—N</div>
+          <div class="er-table">reports</div>
+          <div class="er-rel">1—N</div>
+          <div class="er-table">conversations</div>
+          <div class="er-rel">1—N</div>
+          <div class="er-table">messages</div>
+        </div>
+        <div class="er-box anim anim-d2" style="justify-content: center;">
+          <div class="er-table" style="border-color: var(--teal);">reports</div>
+          <div class="er-rel">1—N</div>
+          <div class="er-table" style="border-color: var(--teal);">notifications</div>
+        </div>
+      </div>
+      <div>
+        <div class="grid-2x2 anim anim-d3">
+          <div class="card">
+            <div class="card-icon blue"><svg class="ic ic-lg"><use href="#ic-shield"/></svg></div>
+            <h4>Row Level Security</h4>
+            <p>24 policy RLS di seluruh tabel</p>
+          </div>
+          <div class="card">
+            <div class="card-icon teal"><svg class="ic ic-lg"><use href="#ic-lock"/></svg></div>
+            <h4>SECURITY DEFINER</h4>
+            <p>RPC untuk operasi admin</p>
+          </div>
+          <div class="card">
+            <div class="card-icon amber"><svg class="ic ic-lg"><use href="#ic-database"/></svg></div>
+            <h4>Column Privilege</h4>
+            <p>Client tidak bisa ubah role &amp; status</p>
+          </div>
+          <div class="card">
+            <div class="card-icon emerald"><svg class="ic ic-lg"><use href="#ic-mail"/></svg></div>
+            <h4>Domain Validation</h4>
+            <p>Trigger DB + client-side</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">10 / 14</div>
+  </section>
+
+  <!-- ═══ SLIDE 11 — Hasil ═══ -->
+  <section class="slide">
+    <div class="slide-label anim">Hasil</div>
+    <h2 class="slide-title anim anim-d1">Status <span>21 Juli 2026</span></h2>
+
+    <div class="split">
+      <div>
+        <h4 style="font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--emerald); margin-bottom:12px;" class="anim anim-d2">Sudah Diverifikasi</h4>
+        <ul class="check-list anim anim-d2">
+          <li><span class="check green">✓</span> 29 screen TSX + 14 komponen reusable</li>
+          <li><span class="check green">✓</span> TypeScript: 0 error</li>
+          <li><span class="check green">✓</span> ESLint: 0 error, 0 warning</li>
+          <li><span class="check green">✓</span> Expo Doctor: 18/18 checks passed</li>
+          <li><span class="check green">✓</span> Error boundary global + optimasi FlatList</li>
+          <li><span class="check green">✓</span> Bug fix: SuccessScreen, CreateTab, UserProfile, ChatRoom</li>
+          <li><span class="check green">✓</span> Build APK production via EAS (77 MB)</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--amber); margin-bottom:12px;" class="anim anim-d3">Sedang Berjalan</h4>
+        <ul class="check-list anim anim-d3">
+          <li><span class="check amber">→</span> Pengujian fungsional manual E2E</li>
+          <li><span class="check amber">→</span> Pengujian chat realtime 2 akun/perangkat</li>
+        </ul>
+
+        <div class="grid-2x2 anim anim-d4" style="margin-top: 24px;">
+          <div style="text-align:center; padding:16px; background:white; border-radius:var(--radius); box-shadow:var(--shadow-sm);">
+            <div style="font-size:1.8rem; font-weight:800; color:var(--blue);">29</div>
+            <div style="font-size:0.75rem; color:var(--gray-500);">Screen TSX</div>
+          </div>
+          <div style="text-align:center; padding:16px; background:white; border-radius:var(--radius); box-shadow:var(--shadow-sm);">
+            <div style="font-size:1.8rem; font-weight:800; color:var(--teal);">14</div>
+            <div style="font-size:0.75rem; color:var(--gray-500);">Komponen</div>
+          </div>
+          <div style="text-align:center; padding:16px; background:white; border-radius:var(--radius); box-shadow:var(--shadow-sm);">
+            <div style="font-size:1.8rem; font-weight:800; color:var(--emerald);">0</div>
+            <div style="font-size:0.75rem; color:var(--gray-500);">Error TSC</div>
+          </div>
+          <div style="text-align:center; padding:16px; background:white; border-radius:var(--radius); box-shadow:var(--shadow-sm);">
+            <div style="font-size:1.8rem; font-weight:800; color:var(--blue);">77MB</div>
+            <div style="font-size:0.75rem; color:var(--gray-500);">APK</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">11 / 14</div>
+  </section>
+
+  <!-- ═══ SLIDE 12 — Kelebihan & Keterbatasan ═══ -->
+  <section class="slide">
+    <div class="slide-label anim">Evaluasi</div>
+    <h2 class="slide-title anim anim-d1"><span>Kelebihan</span> &amp; Keterbatasan</h2>
+
+    <div class="split">
+      <div>
+        <h4 style="font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--emerald); margin-bottom:16px;" class="anim anim-d2">Kelebihan</h4>
+        <ul class="check-list anim anim-d2">
+          <li><span class="check green">✓</span> Laporan lebih terstruktur daripada grup chat</li>
+          <li><span class="check green">✓</span> Identitas terverifikasi — domain email kampus</li>
+          <li><span class="check green">✓</span> Komunikasi dalam aplikasi, tanpa nomor HP</li>
+          <li><span class="check green">✓</span> Moderasi admin menjaga kualitas feed</li>
+          <li><span class="check green">✓</span> Satu codebase — Android &amp; iOS</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--orange); margin-bottom:16px;" class="anim anim-d3">Keterbatasan</h4>
+        <ul class="check-list anim anim-d3">
+          <li><span class="check amber">•</span> Notifikasi masih in-app, belum push native</li>
+          <li><span class="check amber">•</span> Belum dark mode &amp; multi-bahasa</li>
+          <li><span class="check amber">•</span> Chat berbasis teks, belum media</li>
+          <li><span class="check amber">•</span> Belum automated testing</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer">12 / 14</div>
+  </section>
+
+  <!-- ═══ SLIDE 13 — Kesimpulan ═══ -->
+  <section class="slide">
+    <div class="slide-label anim">Kesimpulan</div>
+    <h2 class="slide-title anim anim-d1">Kesimpulan &amp;<br><span class="teal">Langkah Berikutnya</span></h2>
+
+    <div class="split">
+      <div>
+        <div class="card anim anim-d2" style="border-left: 4px solid var(--blue);">
+          <p style="font-size:1.1rem; line-height:1.7; color: var(--gray-800);">
+            Cari.In berhasil membangun platform Lost &amp; Found kampus yang terpusat, dengan fitur pelaporan, pencarian, <strong>chat realtime</strong>, notifikasi, dan moderasi admin.
+          </p>
+          <p style="font-size:0.95rem; line-height:1.7; color: var(--gray-500); margin-top:12px;">
+            Validasi email kampus, RLS, dan chat in-app dirancang untuk <strong>meningkatkan kepercayaan</strong> sekaligus menjaga privasi pengguna.
+          </p>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--teal); margin-bottom:16px;" class="anim anim-d3">Langkah Berikutnya</h4>
+        <div class="anim anim-d4" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="card" style="display:flex; align-items:center; gap:16px;">
+            <span style="font-size:1.5rem; font-weight:800; color:var(--blue);">1</span>
+            <span style="font-size:0.95rem; color:var(--gray-800);">Selesaikan checklist pengujian manual E2E</span>
+          </div>
+          <div class="card" style="display:flex; align-items:center; gap:16px;">
+            <span style="font-size:1.5rem; font-weight:800; color:var(--teal);">2</span>
+            <span style="font-size:0.95rem; color:var(--gray-800);">Uji APK di perangkat fisik (build siap)</span>
+          </div>
+          <div class="card" style="display:flex; align-items:center; gap:16px;">
+            <span style="font-size:1.5rem; font-weight:800; color:var(--orange);">3</span>
+            <span style="font-size:0.95rem; color:var(--gray-800);">Tambah push notification native</span>
+          </div>
+          <div class="card" style="display:flex; align-items:center; gap:16px;">
+            <span style="font-size:1.5rem; font-weight:800; color:var(--gray-400);">4</span>
+            <span style="font-size:0.95rem; color:var(--gray-800);">Upload media di chat + automated testing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">13 / 14</div>
+  </section>
+
+  <!-- ═══ SLIDE 14 — Penutup ═══ -->
+  <section class="slide hero-center closing">
+    <img src="logo.png" alt="Cari.In Logo" class="hero-logo anim anim-d1">
+    <h1 class="anim anim-d2">Terima <span style="color:var(--blue);">Kasih</span></h1>
+    <p class="tagline anim anim-d3">Cariin barangmu di kampus.</p>
+    <p class="repo anim anim-d4">github.com/Faiz-abdurrachman/cariin</p>
+    <p style="font-size:2rem; color:var(--gray-400); margin-top:24px; font-weight:600;" class="anim anim-d5">Pertanyaan?</p>
+    <div class="slide-footer">14 / 14</div>
+  </section>
+
+</div>
+
+<div id="dots" class="progress-container"></div>
+<script src="script.js"></script>
+
 </body>
 </html>

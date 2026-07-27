@@ -179,7 +179,7 @@ profiles 1—N reports 1—N conversations 1—N messages
 
 # Slide 11 — Hasil Implementasi & Pengujian
 
-## Status pengembangan per 19 Juli 2026
+## Status pengembangan per 21 Juli 2026
 
 ### Sudah diverifikasi
 
@@ -188,12 +188,14 @@ profiles 1—N reports 1—N conversations 1—N messages
 - TypeScript: **0 error**
 - ESLint: **0 error, 0 warning**
 - Expo Doctor: **18/18 checks passed**
+- Audit hardening: error boundary global, sinkronisasi warna, optimasi FlatList, typed navigation.
+- Bug fixing: SuccessScreen, CreateTab admin, UserProfile crash, Jam Kejadian, ChatRoom navigation.
+- **Build APK production via EAS: selesai** ✅ (21 Juli 2026, 77 MB, 0 error build)
 
 ### Belum selesai diverifikasi
 
-- Pengujian fungsional manual end-to-end.
-- Pengujian chat menggunakan dua akun/perangkat.
-- Build dan smoke test APK Android melalui EAS.
+- Pengujian fungsional manual end-to-end (sedang berjalan).
+- Pengujian chat realtime menggunakan dua akun/perangkat.
 
 ---
 
@@ -215,7 +217,6 @@ profiles 1—N reports 1—N conversations 1—N messages
 - Belum ada dark mode dan multi-bahasa.
 - Chat masih berbasis teks, belum mendukung media.
 - Belum ada automated testing.
-- APK final belum memiliki artifact/link yang terverifikasi.
 
 ---
 
@@ -229,8 +230,8 @@ Validasi email kampus, RLS, dan chat in-app dirancang untuk meningkatkan keperca
 
 ## Langkah berikutnya
 
-1. Menyelesaikan checklist pengujian manual.
-2. Build dan uji APK Android pada perangkat fisik.
+1. Menyelesaikan checklist pengujian manual E2E (sedang berjalan).
+2. Uji APK Android pada perangkat fisik (build siap, `Cari.In.apk` 77 MB).
 3. Menambahkan push notification native.
 4. Menambahkan upload media di chat dan pengujian otomatis.
 
