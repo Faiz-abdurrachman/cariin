@@ -27,6 +27,8 @@ interface FeedState {
   refresh: () => Promise<void>;
   setFilter: (patch: Partial<FeedFilter>) => void;
   clearFilter: () => void;
+  /** Kembalikan store ke initial state. Dipanggil saat logout untuk mencegah data leak antar user. */
+  reset: () => void;
 }
 
 const DEFAULT_FILTER: FeedFilter = {
@@ -97,6 +99,17 @@ export const useFeedStore = create<FeedState>()(
           set({ filter: DEFAULT_FILTER });
           if (searchTimer) clearTimeout(searchTimer);
           void get().fetch();
+        },
+
+        reset() {
+          if (searchTimer) clearTimeout(searchTimer);
+          set({
+            reports: [],
+            loading: false,
+            refreshing: false,
+            error: null,
+            filter: DEFAULT_FILTER,
+          });
         },
       };
     },

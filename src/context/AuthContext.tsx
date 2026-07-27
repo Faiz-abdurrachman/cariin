@@ -12,6 +12,8 @@ import {
   type UserProfileRecord,
 } from '@/services/profile.service';
 import { createUserModel, type User as UserModel } from '@/models';
+import { useFeedStore } from '@/store/feedStore';
+import { useChatStore } from '@/store/chatStore';
 import type { UserRole } from '@/utils/constants';
 import { isValidCampusEmail } from '@/utils/validators';
 
@@ -57,6 +59,11 @@ async function fetchProfile(): Promise<UserProfile | null> {
   }
 }
 
+function isInvalidRefreshTokenError(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  return error.message.includes('Invalid Refresh Token');
+}
+
 function parseRecoveryTokens(url: string): {
   accessToken: string;
   refreshToken: string;
@@ -87,8 +94,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     async function loadInitial() {
       try {
-        const { data } = await supabase.auth.getSession();
+        const { data, error } = await supabase.auth.getSession();
         if (!mounted) return;
+
+        // GoTrueClient internal: jika refresh token invalid (DB restore,
+        // token revocation), session sudah dihapus dari SecureStore — cukup
+        // pastikan state null dan skip profile fetch.
+        if (error && isInvalidRefreshTokenError(error)) {
+          setSession(null);
+          setRoleHint(null);
+          setUserProfile(null);
+          return;
+        }
+
         setSession(data.session);
         setRoleHint(inferRoleFromSession(data.session));
         if (data.session) {
@@ -101,7 +119,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               // Profile loading is non-blocking; fallback role stays active.
             });
         }
-      } catch {
+      } catch (error: unknown) {
+        if (isInvalidRefreshTokenError(error)) {
+          setSession(null);
+          setRoleHint(null);
+          setUserProfile(null);
+        }
         // Network error atau Supabase unreachable — user tetap bisa
         // lanjut ke AuthNavigator, nanti login balik.
       } finally {
@@ -149,6 +172,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       } else {
         setUserProfile(null);
         setRoleHint(null);
+        useFeedStore.getState().reset();
+        useChatStore.getState().reset();
       }
     });
 
@@ -161,6 +186,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = async () => {
     await authService.logout();
+    useFeedStore.getState().reset();
+    useChatStore.getState().reset();
+    useFeedStore.persist.clearStorage();
     setSession(null);
     setUserProfile(null);
   };

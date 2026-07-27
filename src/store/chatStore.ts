@@ -16,6 +16,7 @@ interface ChatState {
   appendMessage: (conversationId: string, message: Message) => void;
   subscribe: (conversationId: string) => void;
   unsubscribe: () => void;
+  reset: () => void;
 }
 
 export const useChatStore = create<ChatState>((set, get) => ({
@@ -83,5 +84,19 @@ export const useChatStore = create<ChatState>((set, get) => ({
       activeChannel.unsubscribe();
       set({ activeChannel: null });
     }
+  },
+
+  reset() {
+    const { activeChannel } = get();
+    if (activeChannel) {
+      activeChannel.unsubscribe();
+    }
+    set({
+      conversations: [],
+      messages: {},
+      activeChannel: null,
+      loadingConversations: false,
+      loadingMessages: false,
+    });
   },
 }));
