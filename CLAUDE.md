@@ -105,4 +105,3 @@ Kalau masih gagal: coba InteractionManager atau ubah arsitektur.
 
 - `fix_glass*.js`, `promt.md`, `references/`
 - `uas-mopro/diagrams.html`
-- `src/screens/admin/AdminCreateLostScreen.tsx` (dead code)

@@ -2,10 +2,11 @@
 
 ## Baseline
 - **Branch:** `main`
-- **Commit awal:** `799bc10`
+- **Commit awal:** `e8fb160`
+- **IND-001/IND-002:** ✅ Fixed (uncommitted)
 - **TSC:** 0 error
 - **Lint:** 0 error
-- **Expo Doctor:** Belum dijalankan ulang (proyek verified di 18/18 sebelumnya)
+- **Expo Doctor:** 18/18
 
 ## Status Fase
 
@@ -20,6 +21,24 @@
 | R5 | NAV-002 | Medium | ✅ Patch selesai | 1 file, +3/-3 lines | TSC 0, Lint 0 — menunggu testing perangkat |
 | R6 | Final Regression | — | ✅ Review selesai | Report | TSC 0, Lint 0, Expo 18/18 — READY FOR INTERNAL APK |
 | R7 | Device & APK | — | 🔄 Static selesai | Report | Menunggu device testing + build |
+
+## IND-001 Fix — Double Profile Fetch (28 Jul 2026)
+
+**Root Cause:** `loadInitial()` memanggil `fetchProfile()` DAN `onAuthStateChange` juga memanggil `fetchProfile()` saat startup → 2x RPC call.
+
+**Fix:** Hapus `fetchProfile()` dari `loadInitial()`. Biarkan `onAuthStateChange` yang menangani profile loading — listener ini selalu fire `SIGNED_IN`/`SIGNED_OUT` di startup. Session + roleHint tetap di-set oleh `loadInitial()`.
+
+**Verifikasi Statis:**
+- `fetchProfile()` hanya dipanggil di 2 tempat: `onAuthStateChange` (line 157) dan `refreshProfile()` (line 191)
+- `loadInitial()` tidak lagi memanggil `fetchProfile()`
+- TSC 0, Lint 0
+
+## IND-002 Fix — Dead Code Removal (28 Jul 2026)
+
+**Root Cause:** `AdminCreateLostScreen.tsx` (395 lines, 17KB) tidak di-import oleh navigator manapun.
+
+**Fix:** Hapus file.
+**Verifikasi:** `grep AdminCreateLost` di seluruh `src/` = 0 hasil. File confirmed deleted.
 
 ## Final Verdict: 🟢 READY FOR INTERNAL APK
 

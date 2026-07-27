@@ -1,7 +1,7 @@
 # AI HANDOFF — Cari.In Mobile (Final v2)
 
 > **Update:** 28 Juli 2026
-> **Commit:** `799bc10` (uncommitted remediation changes)
+> **Commit:** `e8fb160` + uncommitted remediation + IND-001/IND-002
 > **Branch:** `main`
 > **Status:** 🟢 READY FOR INTERNAL APK
 
@@ -151,8 +151,8 @@ RootNavigator
 
 | ID | Issue | Severity | Action |
 |----|-------|:--------:|--------|
-| IND-001 | Double profile fetch on startup (loadInitial + onAuthStateChange) | Medium | Fix: skip fetch in loadInitial |
-| IND-002 | Dead code `AdminCreateLostScreen.tsx` 17KB | Medium | Delete file |
+| IND-001 | Double profile fetch on startup (loadInitial + onAuthStateChange) | Medium | ✅ Fixed — skip fetch in loadInitial |
+| IND-002 | Dead code `AdminCreateLostScreen.tsx` 17KB | Medium | ✅ Fixed — file deleted |
 | IND-005 | `update_admin_report` remote body doesn't update `event_time` | Low | Add to SQL SET clause |
 | IND-007 | Duplicate `admin_resolve_report` function on remote | Info | Drop redundant function |
 | L1 | Admin cannot delete student storage files (policy gap) | Low | Add admin storage policy |
@@ -166,7 +166,7 @@ RootNavigator
 
 | File | Fungsi | Catatan |
 |------|--------|--------|
-| `src/context/AuthContext.tsx` | Auth state, logout, store reset | 242 lines |
+| `src/context/AuthContext.tsx` | Auth state, logout, store reset | 235 lines |
 | `src/services/supabase.ts` | Supabase client, SecureStore chunking | 95 lines |
 | `src/services/report.service.ts` | CRUD reports, RPC calls, storage cleanup | 337 lines |
 | `src/store/feedStore.ts` | Feed cache + filter (Zustand persist) | 122 lines |
@@ -217,8 +217,8 @@ remediation/
 4. ⬜ Demo video + rekaman (script di `uas-mopro/`)
 5. ⬜ Commit remediation changes (6 logical commits ready)
 6. ⬜ Push
-7. ⬜ IND-001 fix (double profile fetch — 5 lines)
-8. ⬜ IND-002 (delete dead code file)
+7. ✅ IND-001 fix (double profile fetch — 5 lines)
+8. ✅ IND-002 (delete dead code file)
 9. ⬜ Review Low/Info findings (P2/P3/Won't Fix)
 
 ---

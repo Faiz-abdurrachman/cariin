@@ -20,10 +20,10 @@ Cari.In Mobile is a **solid campus lost & found application** built with React N
 |:--------:|:-----:|-----|
 | **Critical** | 0 | — |
 | **High** | 0 | — |
-| **Medium** | 2 | IND-001, IND-002 |
+| **Medium** | 0 | (IND-001, IND-002 resolved) |
 | **Low** | 4 | IND-003, IND-004, IND-005, IND-006 |
 | **Info** | 4 | IND-007, IND-008, IND-009, IND-010 |
-| **Total** | **10** | |
+| **Total** | **8** | |
 
 ---
 
@@ -31,7 +31,13 @@ Cari.In Mobile is a **solid campus lost & found application** built with React N
 
 ---
 
-### IND-001 — Race Condition: Double Profile Fetch (Medium)
+**Status:** ✅ FIXED (28 Jul 2026) — `fetchProfile()` call removed from `loadInitial()`.
+
+**Fix:** Removed the `fetchProfile()` block from `loadInitial()`. Session + roleHint are still set by `loadInitial()`; `onAuthStateChange` now singly handles profile loading on startup (always fires `SIGNED_IN`/`INITIAL_SESSION` with valid session).
+
+**Verification:** `fetchProfile()` now called only in `onAuthStateChange` + `refreshProfile()`. TSC 0, Lint 0. Static verification complete — cold-start runtime test pending on device.
+
+### IND-001 — Race Condition: Double Profile Fetch (Medium) ✅ FIXED
 
 **Location:** `src/context/AuthContext.tsx:95-120` (loadInitial), `:158-177` (onAuthStateChange)
 
@@ -52,7 +58,11 @@ Cari.In Mobile is a **solid campus lost & found application** built with React N
 
 ---
 
-### IND-002 — Dead Code: AdminCreateLostScreen.tsx (Medium)
+**Status:** ✅ FIXED (28 Jul 2026) — file deleted.
+
+**Verification:** `grep AdminCreateLost src/` returns zero matches. File confirmed absent from filesystem. No navigation types reference it. No broken imports.
+
+### IND-002 — Dead Code: AdminCreateLostScreen.tsx (Medium) ✅ FIXED
 
 **Location:** `src/screens/admin/AdminCreateLostScreen.tsx` — 395 lines, 17 KB
 

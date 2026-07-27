@@ -2,7 +2,7 @@
 
 > **Update:** 28 Juli 2026
 > **Branch:** `main`
-> **Commit:** `799bc10` (uncommitted remediation changes)
+> **Commit:** `e8fb160` (uncommitted remediation + IND-001/IND-002)
 > **TSC+Lint:** 0 error
 > **Expo Doctor:** 18/18
 > **Release Verdict:** 🟢 READY FOR INTERNAL APK
@@ -59,8 +59,8 @@
 
 | ID | Issue | Severity |
 |----|-------|:--------:|
-| IND-001 | Double profile fetch on startup | Medium |
-| IND-002 | Dead code `AdminCreateLostScreen.tsx` | Medium |
+| IND-001 | Double profile fetch on startup | Medium | ✅ Fixed |
+| IND-002 | Dead code `AdminCreateLostScreen.tsx` | Medium | ✅ Fixed |
 | IND-005 | `update_admin_report` doesn't update event_time in SQL body | Low |
 | L1 | Admin cannot delete student storage files | Low |
 | L2 | No push notification token registration | Low |
@@ -71,7 +71,7 @@
 
 | File | Fungsi | Lines |
 |------|--------|:-----:|
-| `src/context/AuthContext.tsx` | Auth state, logout, store reset | 242 |
+| `src/context/AuthContext.tsx` | Auth state, logout, store reset | 235 |
 | `src/services/supabase.ts` | Supabase client, SecureStore chunking | 95 |
 | `src/services/report.service.ts` | CRUD, RPC, storage cleanup | 337 |
 | `src/store/feedStore.ts` | Feed cache + reset (Zustand persist) | 122 |
@@ -104,4 +104,4 @@ remediation/DEVICE-AND-APK-TEST-REPORT.md ← Test matrix
 2. ⬜ APK build + smoke test
 3. ⬜ Demo video
 4. ⬜ Commit & push
-5. ⬜ Delete dead code (IND-002)
+5. ⬜ Delete dead code (IND-002) — ✅ Done
