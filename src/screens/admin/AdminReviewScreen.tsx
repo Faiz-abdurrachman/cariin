@@ -8,11 +8,13 @@ import {
   type RouteProp,
 } from '@react-navigation/native';
 import type { StackNavigationProp } from '@react-navigation/stack';
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { useCallback, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
   Image,
+  InteractionManager,
   KeyboardAvoidingView,
   Modal,
   Platform,
@@ -29,7 +31,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 
 import StatusBadge from '@/components/StatusBadge';
 import ViaAdminBadge from '@/components/ViaAdminBadge';
-import type { AdminDashboardStackParamList } from '@/navigation/types';
+import type { AdminDashboardStackParamList, AdminTabParamList } from '@/navigation/types';
 import {
   approveReport,
   getReportById,
@@ -231,15 +233,14 @@ export default function AdminReviewScreen() {
     if (!report.user_id) return;
     try {
       const conv = await getOrCreateConversation(report.id, report.user_id);
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const parent: any = nav.getParent();
+      const parent = nav.getParent<BottomTabNavigationProp<AdminTabParamList>>();
       parent?.navigate('ChatTab', { screen: 'Inbox' });
-      setTimeout(() => {
+      InteractionManager.runAfterInteractions(() => {
         parent?.navigate('ChatTab', {
           screen: 'ChatRoom',
           params: { conversationId: conv.id, reportId: report.id },
         });
-      }, 200);
+      });
     } catch (e) {
       Alert.alert('Gagal membuka chat', e instanceof Error ? e.message : 'Coba lagi nanti.');
     }
