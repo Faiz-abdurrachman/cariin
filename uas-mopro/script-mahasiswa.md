@@ -6,121 +6,77 @@
 
 ## Scene 1 — Login
 
-```
-[START RECORD]
-
-1. Buka aplikasi Cari.In
-   → Tunggu SplashScreen
-
-2. RoleSelection — Tap "Mahasiswa"
-   → LoginScreen (aksen biru)
-
-3. Isi email    : faiz@student.unu-jogja.ac.id
-   Isi password : faizfaiz
-
-4. Tap "Masuk"
-   → Feed HomeScreen muncul
-
-5. Tunjukin feed — scroll bentar, liat data dummy
-   → Dompet Hitam, Kunci Motor, dll
-
-[PAUSE]
-```
+| 🖥️ Visual di Layar | 👆 Aksi |
+|--------------------|---------|
+| SplashScreen logo Cari.In | Buka aplikasi |
+| RoleSelection — 2 kartu (Mahasiswa / Admin) | Tap **"Mahasiswa"** |
+| LoginScreen — aksen biru, badge "Mahasiswa" | Isi email: `faiz@student.unu-jogja.ac.id` |
+| Field password | Isi password: `faizfaiz` |
+| Tombol "Masuk" | Tap **"Masuk"** |
+| **Feed HomeScreen** — muncul kartu laporan (Dompet Hitam, Kunci Motor, dll) | [PAUSE] — scroll bentar, tunjukin feed |
 
 ---
 
 ## Scene 2 — Create Laporan
 
-```
-6. Tap FAB (+) — tombol tengah
-   → Modal CreateReport
-
-7. Pilih: HILANG (aksen oranye)
-
-8. Upload foto — tap icon kamera → galeri → pilih foto
-
-9. Isi form:
-   - Judul        : "Dompet Hitam Eiger"
-   - Kategori     : Dompet/Tas
-   - Lokasi       : "Parkiran Barat"
-   - Deskripsi    : "Dompet hitam merk Eiger berisi KTP dan KTM"
-   - Jam Kejadian : "14:30"
-
-10. Tap "Kirim Laporan"
-    → SuccessScreen
-
-11. Tap "Lihat Laporanku"
-    → MyPosts — status "Menunggu Review"
-
-[PAUSE — Kembali ke Home]
-```
+| 🖥️ Visual di Layar | 👆 Aksi |
+|--------------------|---------|
+| Bottom Tab — tombol FAB (+) di tengah | Tap **FAB (+)** |
+| **CreateReportScreen** — form laporan | Pilih **HILANG** (aksen oranye) |
+| Tombol upload foto | Tap icon kamera → galeri → **pilih foto** |
+| Form: Judul, Kategori, Lokasi, Deskripsi, Jam Kejadian | Isi: "Dompet Hitam Eiger", Dompet/Tas, "Parkiran Barat", "Dompet hitam Eiger berisi KTP dan KTM", "14:30" |
+| Tombol "Kirim Laporan" | Tap **"Kirim Laporan"** |
+| **SuccessScreen** — centang hijau + "Laporan berhasil dikirim" | [PAUSE sebentar] |
+| **MyPostsScreen** — laporan baru dengan status **"Menunggu Review"** | Tap **"Lihat Laporanku"** |
+| Home | [PAUSE] — Kembali ke Home |
 
 ---
 
 ## Scene 3 — Laporan Di-approve
 
-```
-12. Tunggu Admin approve
-    → Biarin HP di feed aja
-
-13. Pull-to-refresh
-    → Laporan baru muncul di feed
-
-14. Tap laporan → Detail
-    → Status "Aktif"
-
-[PAUSE]
-```
+| 🖥️ Visual di Layar | 👆 Aksi |
+|--------------------|---------|
+| Feed HomeScreen | Tunggu Admin approve |
+| Feed di-pull ke bawah | **Pull-to-refresh** — tarik feed ke bawah |
+| Laporan baru muncul di feed dengan status **Aktif** | Tap laporan |
+| **DetailReportScreen** — foto, status "Aktif", lokasi, deskripsi | [PAUSE] — tunjukin detail |
 
 ---
 
 ## Scene 4 — Chat
 
-```
-15. Dari detail → tap "Chat"
-    → ChatRoom terbuka
-
-16. Ketik:
-    "Assalamualaikum, mau tanya soal laporan saya. Ada info baru?"
-
-17. Tap kirim (➤)
-    → Bubble biru di KANAN
-
-18. Tunggu Admin balas
-    → Bubble abu-abu masuk di KIRI (REALTIME — tunjukin!)
-
-19. Ketik balasan:
-    "Baik terima kasih"
-
-[PAUSE]
-```
+| 🖥️ Visual di Layar | 👆 Aksi |
+|--------------------|---------|
+| Detail laporan — tombol "Chat" | Tap **"Chat"** |
+| **ChatRoomScreen** — layar kosong (belum ada pesan) | [Tunjukin] |
+| Input text + tombol kirim | Ketik: *"Assalamualaikum, mau tanya soal laporan saya. Ada info baru?"* |
+| Bubble pesan muncul di **KANAN** (warna biru) | Tap **kirim (➤)** |
+| | Tunggu Admin balas |
+| 💬 **Bubble abu-abu masuk di KIRI** — muncul otomatis! | **TUNJUKIN — ini realtime, gak perlu refresh!** |
+| Input text | Ketik: *"Baik terima kasih"* → kirim |
+| | [PAUSE] |
 
 ---
 
 ## Scene 5 — Notifikasi & Inbox
 
-```
-20. Tap Bell 🔔 (pojok kanan atas Home)
-    → NotificationsScreen — liat notif
-
-21. Kembali → Tab "Pesan"
-    → InboxScreen — percakapan muncul
-
-[PAUSE]
-```
+| 🖥️ Visual di Layar | 👆 Aksi |
+|--------------------|---------|
+| HomeScreen — icon Bell 🔔 di pojok kanan atas | Tap **Bell 🔔** |
+| **NotificationsScreen** — list notif: "Pesan Baru", "Laporan Disetujui" | [Scroll — tunjukin] |
+| | Kembali |
+| Tab bar — icon Pesan/Chat | Tap **Tab "Pesan"** |
+| **InboxScreen** — percakapan muncul dengan cuplikan pesan terakhir | [PAUSE — tunjukin Inbox] |
 
 ---
 
 ## Scene 6 — Logout
 
-```
-22. Tab Profile (paling kanan)
-    → Liat profil: nama, NIM, fakultas
-
-23. Scroll ke bawah → "Keluar"
-
-24. Konfirmasi → logout
-    → Balik ke RoleSelection
-
-[END RECORD]
-```
+| 🖥️ Visual di Layar | 👆 Aksi |
+|--------------------|---------|
+| Tab bar — icon Profile (paling kanan) | Tap **Tab Profile** |
+| ProfileScreen — nama, NIM, fakultas, foto | [Tunjukin sebentar] |
+| Scroll | **Scroll ke bawah** |
+| Tombol "Keluar" (warna merah) | Tap **"Keluar"** |
+| Alert konfirmasi: "Keluar dari Cari.In?" | Tap **"Keluar"** (konfirmasi) |
+| **Kembali ke RoleSelection** | [END RECORD] ✅ |
