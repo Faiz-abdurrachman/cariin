@@ -165,7 +165,38 @@ export async function updateReport(
   return data as Report;
 }
 
+function extractStoragePath(url: string): string | null {
+  const marker = '/report-photos/';
+  const idx = url.indexOf(marker);
+  if (idx === -1) return null;
+  return url.slice(idx + marker.length);
+}
+
 export async function deleteReport(id: string): Promise<void> {
+  // Hapus file foto dari storage sebelum delete row — best-effort.
+  // Admin tidak bisa hapus file milik mahasiswa (storage policy auth.uid()),
+  // tapi mahasiswa bisa hapus file miliknya sendiri.
+  const { data: report } = await supabase
+    .from('reports')
+    .select('photo_url')
+    .eq('id', id)
+    .maybeSingle();
+
+  if (report?.photo_url) {
+    const path = extractStoragePath(report.photo_url);
+    if (path) {
+      const { error: storageError } = await supabase.storage
+        .from('report-photos')
+        .remove([path]);
+      if (storageError) {
+        console.warn(
+          '[deleteReport] gagal hapus foto dari storage:',
+          storageError.message,
+        );
+      }
+    }
+  }
+
   const { error } = await supabase.from('reports').delete().eq('id', id);
   if (error) throw new Error(error.message);
 }
