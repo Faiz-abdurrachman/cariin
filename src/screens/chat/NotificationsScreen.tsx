@@ -67,15 +67,18 @@ export default function NotificationsScreen() {
           prev.map((n) => (n.id === item.id ? { ...n, is_read: true } : n)),
         );
         void refreshBadge();
-      } catch {
-        // silent
+      } catch (err) {
+        console.warn(
+          '[Notifications] gagal mark as read:',
+          err instanceof Error ? err.message : 'Unknown',
+        );
       }
     }
 
     if (item.type === 'new_message' && item.ref_id) {
       nav.navigate('ChatRoom', {
         conversationId: item.ref_id,
-        reportId: '',
+        reportId: item.ref_id,
       });
     } else if (item.ref_id) {
       const parent = nav.getParent<StackNavigationProp<MainTabParamList>>();
@@ -91,8 +94,11 @@ export default function NotificationsScreen() {
       await notifService.markAllAsRead();
       setNotifs((prev) => prev.map((n) => ({ ...n, is_read: true })));
       void refreshBadge();
-    } catch {
-      // silent
+    } catch (err) {
+      console.warn(
+        '[Notifications] gagal mark all as read:',
+        err instanceof Error ? err.message : 'Unknown',
+      );
     }
   };
 
