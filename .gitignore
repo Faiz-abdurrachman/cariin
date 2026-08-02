@@ -44,3 +44,49 @@ yarn-error.*
 # agent sessions
 .omo/
 *.apk
+
+# AI Documentation & Handoff
+AI_HANDOFF.md
+AI_NEXT_PROMPT.md
+AUDIT_FIX_PLAN.md
+AUDIT_REPORT.md
+CHECKPOINT.md
+CLAUDE.md
+CONTEXT.md
+LAPORAN-AKHIR.md
+REQUIREMENT-DOSEN.md
+TESTING-MANUAL.md
+UI_AUDIT.md
+USER_FLOW.md
+promt.md
+auditGPT.md
+
+# AI Agent Skills
+.agents/
+
+# Planning Documents (W1/W2/W3)
+PRODUCT_VISION.md
+WEB_EXPANSION_PLAN.md
+WEB_ARCHITECTURE.md
+PUBLIC_DASHBOARD_SPEC.md
+PRIVACY_AND_SECURITY_RULES.md
+ROADMAP_WEB.md
+W3_*.md
+web-planning/
+
+# Remediation & Audit Reports
+remediation/
+audit/
+
+# Coursework & Assignments
+uas-mopro/
+uas-pbo/
+uts/
+
+# Fix Scripts
+fix_glass*.js
+
+# References & Backups
+references/
+supabase-schema.sql.bak
+supabase/
