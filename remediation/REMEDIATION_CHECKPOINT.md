@@ -40,6 +40,20 @@
 **Fix:** Hapus file.
 **Verifikasi:** `grep AdminCreateLost` di seluruh `src/` = 0 hasil. File confirmed deleted.
 
+## UXR-001 — Time Picker Enhancement (28 Jul 2026) 🔄 Uncommitted
+
+**Root Cause:** Input jam kejadian di CreateReportScreen dan AdminCreateFoundScreen masih TextInput manual (`keyboardType="numbers-and-punctuation"`), rawan format salah.
+
+**Fix:** 
+- Tambah `@react-native-community/datetimepicker` dependency
+- Buat `TimePickerButton` component (glassmorphism, iOS Modal + Android native dialog)
+- Ganti TextInput di kedua screen, hapus `parseEventTime()`
+- State: `string` → `Date | null`, onSubmit: `eventTime?.toISOString() ?? null`
+
+**Verifikasi:** TSC 0, Lint 0, service layer tidak disentuh. 5 files + 1 new component. Menunggu device testing Android + iOS.
+
+**Files:** `package.json`, `app.json`, `src/components/TimePickerButton.tsx` (NEW), `src/screens/main/CreateReportScreen.tsx`, `src/screens/admin/AdminCreateFoundScreen.tsx`
+
 ## Final Verdict: 🟢 READY FOR INTERNAL APK
 
 ## Detail FASE R1A — Invalid Refresh Token Recovery

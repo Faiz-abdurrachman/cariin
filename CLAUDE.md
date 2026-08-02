@@ -59,6 +59,20 @@ Title `position: absolute` bisa nutup tombol back.
 if (error) throw new Error(error.message);
 ```
 
+### 2.6 — Time picker: WAJIB pakai TimePickerButton
+```tsx
+// ✅ BENAR — native picker (iOS modal spinner, Android dialog)
+import { TimePickerButton } from '@/components/TimePickerButton';
+const [eventTime, setEventTime] = useState<Date | null>(null);
+// ...
+<TimePickerButton value={eventTime} onChange={setEventTime} accentColor={COLORS.primary} />
+// Kirim ke Supabase:
+event_time: eventTime?.toISOString() ?? null,
+
+// ❌ SALAH — TextInput manual untuk jam
+<Input value={eventTime} onChangeText={setEventTime} placeholder="Cth: 14:30" keyboardType="..." />
+```
+
 ---
 
 ## 3. AKUN TEST
@@ -86,9 +100,9 @@ eas build --platform android --profile production  # Build APK
 
 ## 5. BUG TERBUKA
 
-**ChatRoom Back Button** — commit `afb5330`, fix ke-5, pakai setTimeout 200ms.
-Belum diverifikasi di HP. 4 approach sebelumnya gagal (goBack, replace, reset, redirect).
-Kalau masih gagal: coba InteractionManager atau ubah arsitektur.
+**ChatRoom Back Button** — commit `bd50009`, fix ke-7 dengan InteractionManager.
+Sudah verified stabil secara static. Belum diverifikasi di HP.
+Kalau masih gagal: ubah arsitektur navigasi chat.
 
 ---
 
@@ -104,4 +118,4 @@ Kalau masih gagal: coba InteractionManager atau ubah arsitektur.
 ## 7. FILE JANGAN DI-COMMIT
 
 - `fix_glass*.js`, `promt.md`, `references/`
-- `uas-mopro/diagrams.html`
+- `uas-mopro/`

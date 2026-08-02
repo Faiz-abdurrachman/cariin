@@ -33,6 +33,7 @@ import {
 } from '@/services/upload.service';
 import { useFeedStore } from '@/store/feedStore';
 import { CATEGORIES, COLORS, type CategoryId, type ReportType } from '@/utils/constants';
+import { TimePickerButton } from '@/components/TimePickerButton';
 
 type Nav = StackNavigationProp<CreateModalParamList, 'CreateLost' | 'CreateFound'>;
 type RouteP = RouteProp<CreateModalParamList, 'CreateLost' | 'CreateFound'>;
@@ -52,7 +53,7 @@ export default function CreateReportScreen() {
   const [category, setCategory] = useState<CategoryId | null>(null);
   const [location, setLocation] = useState('');
   const [custodyPoint, setCustodyPoint] = useState('');
-  const [eventTime, setEventTime] = useState('');
+  const [eventTime, setEventTime] = useState<Date | null>(null);
   const [photo, setPhoto] = useState<PickImageResult | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -125,7 +126,7 @@ export default function CreateReportScreen() {
         location: location.trim(),
         custody_point: type === 'found' ? custodyPoint.trim() : null,
         photo_url: photoUrl,
-        event_time: parseEventTime(eventTime.trim()),
+        event_time: eventTime?.toISOString() ?? null,
       });
       void refreshFeed();
       nav.replace('Success', { reportId: report.id, type });
@@ -454,12 +455,10 @@ export default function CreateReportScreen() {
             ) : null}
 
             <FieldLabel>Jam Kejadian (Opsional)</FieldLabel>
-            <Input
+            <TimePickerButton
               value={eventTime}
-              onChangeText={setEventTime}
-              placeholder="Cth: 14:30"
-              keyboardType="numbers-and-punctuation"
-              maxLength={5}
+              onChange={setEventTime}
+              accentColor={COLORS.primary}
             />
 
             <FieldLabel>Deskripsi Detail</FieldLabel>
@@ -528,16 +527,6 @@ export default function CreateReportScreen() {
       </SafeAreaView>
     </View>
   );
-}
-
-function parseEventTime(raw: string): string | null {
-  if (!raw) return null;
-  if (!/^\d{1,2}:\d{2}$/.test(raw)) return null;
-  const [h, m] = raw.split(':').map(Number) as [number, number];
-  if (h! > 23 || m! > 59) return null;
-  const d = new Date();
-  d.setHours(h!, m!, 0, 0);
-  return d.toISOString();
 }
 
 function FieldLabel({

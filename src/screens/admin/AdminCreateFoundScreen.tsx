@@ -37,6 +37,7 @@ import {
   type CategoryId,
   type ReportType,
 } from '@/utils/constants';
+import { TimePickerButton } from '@/components/TimePickerButton';
 
 type Nav = StackNavigationProp<AdminCreateStackParamList, 'AdminCreate'>;
 
@@ -54,7 +55,7 @@ export default function AdminCreateFoundScreen({ initialLost = false }: Props) {
   const [category, setCategory] = useState<CategoryId | null>(null);
   const [location, setLocation] = useState('');
   const [custodyPoint, setCustodyPoint] = useState('');
-  const [eventTime, setEventTime] = useState('');
+  const [eventTime, setEventTime] = useState<Date | null>(null);
   const [photo, setPhoto] = useState<PickImageResult | null>(null);
   const [reporterName, setReporterName] = useState('');
   const [reporterNim, setReporterNim] = useState('');
@@ -123,7 +124,7 @@ export default function AdminCreateFoundScreen({ initialLost = false }: Props) {
         custody_point:
           reportType === 'found' ? custodyPoint.trim() : null,
         photo_url: photoUrl,
-        event_time: parseEventTime(eventTime.trim()),
+        event_time: eventTime?.toISOString() ?? null,
         reporter_name: reporterName.trim() || null,
         reporter_nim: reporterNim.trim() || null,
         reporter_faculty: reporterFaculty.trim() || null,
@@ -421,7 +422,12 @@ export default function AdminCreateFoundScreen({ initialLost = false }: Props) {
           ) : null}
 
           <FieldLabel>Jam Kejadian (Opsional)</FieldLabel>
-          <Input value={eventTime} onChangeText={setEventTime} placeholder="Cth: 14:30" keyboardType="numbers-and-punctuation" maxLength={5} />
+          <TimePickerButton
+            value={eventTime}
+            onChange={setEventTime}
+            accentColor={COLORS.admin}
+            placeholder="Pilih jam kejadian..."
+          />
 
           <FieldLabel>Deskripsi Detail</FieldLabel>
           <Input value={description} onChangeText={setDescription} placeholder="Kondisi barang, ciri khas, kapan ditemukan..." multiline numberOfLines={4} />
@@ -481,16 +487,6 @@ export default function AdminCreateFoundScreen({ initialLost = false }: Props) {
       </KeyboardAvoidingView>
     </View>
   );
-}
-
-function parseEventTime(raw: string): string | null {
-  if (!raw) return null;
-  if (!/^\d{1,2}:\d{2}$/.test(raw)) return null;
-  const [h, m] = raw.split(':').map(Number) as [number, number];
-  if (h! > 23 || m! > 59) return null;
-  const d = new Date();
-  d.setHours(h!, m!, 0, 0);
-  return d.toISOString();
 }
 
 function FieldLabel({ children, required }: { children: string; required?: boolean }) {

@@ -2,7 +2,7 @@
 
 > **Update:** 28 Juli 2026
 > **Branch:** `main`
-> **Commit:** `e8fb160` (uncommitted remediation + IND-001/IND-002)
+> **Commit:** `db0e1ff` (uncommitted time picker enhancement)
 > **TSC+Lint:** 0 error
 > **Expo Doctor:** 18/18
 > **Release Verdict:** 🟢 READY FOR INTERNAL APK
@@ -20,6 +20,7 @@
 | FASE 5 (Admin Full CRUD) | ✅ Selesai |
 | FASE 6 (Final, Testing, APK) | 🟡 Code done, testing + video pending |
 | **Remediation (R1-R7)** | ✅ **Code selesai** — 3 High + 3 Medium fixed |
+| **UX Enhancement** | ✅ **Time picker native** — manual TextInput → native DateTimePicker |
 
 ---
 
@@ -62,6 +63,7 @@
 | IND-001 | Double profile fetch on startup | Medium | ✅ Fixed |
 | IND-002 | Dead code `AdminCreateLostScreen.tsx` | Medium | ✅ Fixed |
 | IND-005 | `update_admin_report` doesn't update event_time in SQL body | Low |
+| **UXR-001** | Time input — manual TextInput diganti native time picker | ✅ Done (uncommitted) |
 | L1 | Admin cannot delete student storage files | Low |
 | L2 | No push notification token registration | Low |
 
@@ -72,6 +74,7 @@
 | File | Fungsi | Lines |
 |------|--------|:-----:|
 | `src/context/AuthContext.tsx` | Auth state, logout, store reset | 235 |
+| `src/components/TimePickerButton.tsx` | Native time picker (glassmorphism) | 160 |
 | `src/services/supabase.ts` | Supabase client, SecureStore chunking | 95 |
 | `src/services/report.service.ts` | CRUD, RPC, storage cleanup | 337 |
 | `src/store/feedStore.ts` | Feed cache + reset (Zustand persist) | 122 |
@@ -105,3 +108,4 @@ remediation/DEVICE-AND-APK-TEST-REPORT.md ← Test matrix
 3. ⬜ Demo video
 4. ⬜ Commit & push
 5. ⬜ Delete dead code (IND-002) — ✅ Done
+6. ✅ Time picker native (UXR-001) — uncommitted

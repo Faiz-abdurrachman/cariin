@@ -1,7 +1,7 @@
 # AI HANDOFF — Cari.In Mobile (Final v2)
 
 > **Update:** 28 Juli 2026
-> **Commit:** `e8fb160` + uncommitted remediation + IND-001/IND-002
+> **Commit:** `db0e1ff` + uncommitted time picker enhancement
 > **Branch:** `main`
 > **Status:** 🟢 READY FOR INTERNAL APK
 
@@ -37,35 +37,35 @@
 
 ## 2. GIT STATUS
 
-### HEAD: `799bc10`
+### HEAD: `db0e1ff`
 
 ```
+db0e1ff docs: mark IND-001 and IND-002 as resolved
+d19b87f chore(screens): remove unused AdminCreateLostScreen
+ee8821c fix(auth): remove duplicate profile fetch on startup
+e8fb160 docs: update handoff, checkpoint, add remediation reports
+5545fd8 chore(db): sync Supabase schema snapshot with remote database
+bd50009 fix(nav): type-safe admin chat navigation with InteractionManager
+86f3793 fix(report): clean report photos from storage on delete
+bad386d fix(auth): reset Zustand stores on logout and suppress invalid refresh token LogBox
 799bc10 FASE 6: tambah AI_NEXT_PROMPT
-e04fa92 FASE 6: update handoff
-597c3f9 FASE 6: tambah narasi demo script
-75afdc0 FASE 6: tambah visual demo script
-8f674dc FASE 6: tambah naskah narasi demo
+e04fa92 FASE 6: update handoff — AI_HANDOFF, CHECKPOINT, CLAUDE.md final
 ```
 
-### UNCOMMITTED CHANGES (remediation — 9 files, +449/-1055 lines)
+### UNCOMMITTED CHANGES (time picker enhancement — 6 files, +166/-31 lines)
 
 | File | Changes | Purpose |
 |------|:-------:|---------|
-| `App.tsx` | +7 | LogBox suppress invalid refresh token |
-| `src/context/AuthContext.tsx` | +32/-2 | Store reset on logout + invalid token recovery |
-| `src/store/feedStore.ts` | +13 | `reset()` action (clears feed cache) |
-| `src/store/chatStore.ts` | +15 | `reset()` action (unsubscribes + clears) |
-| `src/services/report.service.ts` | +31 | Storage cleanup on delete report |
-| `src/screens/admin/AdminReviewScreen.tsx` | +11/-4 | InteractionManager fix + type-safe nav |
-| `src/screens/chat/NotificationsScreen.tsx` | +16 | User changes (preserved) |
-| `supabase-schema.sql` | +336/-970 | Synced from remote (14 func, all `search_path=public`) |
-| `NEXT_STEPS.md` | Deleted | User |
+| `package.json` | +1 | Add `@react-native-community/datetimepicker` |
+| `app.json` | +3/-1 | Expo config plugin auto-registered |
+| `src/components/TimePickerButton.tsx` | NEW +160 | Reusable native time picker (glassmorphism) |
+| `src/screens/main/CreateReportScreen.tsx` | +4/-19 | TextInput→TimePickerButton, remove parseEventTime |
+| `src/screens/admin/AdminCreateFoundScreen.tsx` | +5/-16 | TextInput→TimePickerButton, remove parseEventTime |
 
 ### JANGAN DI-COMMIT
 
 ```
-fix_glass*.js, promt.md, references/, uas-mopro/diagrams.html
-src/screens/admin/AdminCreateLostScreen.tsx (dead code — not imported)
+fix_glass*.js, promt.md, references/, uas-mopro/
 audit/ (read-only)
 remediation/ (read-only)
 ```
@@ -117,6 +117,7 @@ RootNavigator
 - **Supabase error**: `PostgrestError` bukan `Error` — bungkus `new Error(error.message)`
 - **Navigation types**: `AdminTabParamList` untuk tab navigation, `ChatStackParamList` untuk stack
 - **Zustand reset**: Panggil `useFeedStore.getState().reset()` + `useChatStore.getState().reset()` di logout
+- **Time picker**: Gunakan `TimePickerButton` dari `@/components/TimePickerButton` — jangan TextInput manual. Props: `value: Date | null`, `onChange: (date: Date | null) => void`, `accentColor?: string`. Kirim ke Supabase via `eventTime?.toISOString() ?? null`.
 
 ---
 
@@ -172,7 +173,9 @@ RootNavigator
 | `src/store/feedStore.ts` | Feed cache + filter (Zustand persist) | 122 lines |
 | `src/store/chatStore.ts` | Chat state + realtime (Zustand) | 103 lines |
 | `src/navigation/types.ts` | All navigation param types | 130 lines |
+| `src/components/TimePickerButton.tsx` | Reusable native time picker (glassmorphism) | 160 lines |
 | `src/screens/admin/AdminReviewScreen.tsx` | Admin moderation screen | 784 lines |
+| `src/screens/admin/AdminCreateFoundScreen.tsx` | Admin walk-in form (pake TimePickerButton) | 535 lines |
 | `src/screens/chat/ChatRoomScreen.tsx` | Chat UI + realtime | 377 lines |
 | `supabase-schema.sql` | Full DB schema (synced from remote) | 467 lines |
 | `App.tsx` | Entry point, LogBox config | 37 lines |
@@ -211,15 +214,16 @@ remediation/
 
 ## 12. YANG BELUM
 
-1. ⬜ Device testing — 27 scenarios documented di `DEVICE-AND-APK-TEST-REPORT.md`
+1. ⬜ Device testing — 27 scenarios + time picker UX test
 2. ⬜ APK build — `eas build --platform android --profile production`
 3. ⬜ APK smoke test — 10 steps documented
 4. ⬜ Demo video + rekaman (script di `uas-mopro/`)
-5. ⬜ Commit remediation changes (6 logical commits ready)
+5. ⬜ Commit time picker changes (1 commit ready)
 6. ⬜ Push
-7. ✅ IND-001 fix (double profile fetch — 5 lines)
-8. ✅ IND-002 (delete dead code file)
-9. ⬜ Review Low/Info findings (P2/P3/Won't Fix)
+7. ✅ IND-001 fix (double profile fetch)
+8. ✅ IND-002 (delete dead code)
+9. ⬜ IND-005 + IND-007 (remote SQL, butuh izin)
+10. ⬜ UXR-001: Time picker native — ganti manual input jadi native picker (uncommitted)
 
 ---
 
